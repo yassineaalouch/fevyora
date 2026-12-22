@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { remainingMs, splitRemaining } from "@/lib/launch";
+import { LAUNCH_AT, remainingMs, splitRemaining } from "@/lib/launch";
 
 const markMaskStyle: CSSProperties = {
   WebkitMaskImage: "url(/images/logo/mark.webp)",
@@ -24,6 +24,20 @@ const UNITS = [
 function pad(value: number) {
   return String(value).padStart(2, "0");
 }
+
+const launchLabel = (() => {
+  const formatted = new Intl.DateTimeFormat("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone: "Africa/Casablanca",
+  }).format(LAUNCH_AT);
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+})();
 
 export function ComingSoon() {
   const [left, setLeft] = useState<{ days: number; hours: number; minutes: number; seconds: number } | null>(null);
@@ -123,24 +137,9 @@ export function ComingSoon() {
             ))}
           </div>
 
-          <div className="mt-[clamp(0.85rem,3.4vh,2.5rem)] flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="https://www.instagram.com/fevyora_officiel/"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center rounded-[6px] bg-burgundy px-6 text-sm text-ivory"
-            >
-              Suivre l&apos;ouverture sur Instagram
-            </a>
-            <a
-              href="https://wa.me/212637289306"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center rounded-[6px] border border-burgundy/60 px-5 text-sm text-burgundy"
-            >
-              WhatsApp · 06 37 28 93 06
-            </a>
-          </div>
+          <p className="mt-[clamp(0.85rem,3.4vh,2.5rem)] max-w-[22rem] font-serif text-[clamp(1.05rem,3.1vh,1.65rem)] leading-snug">
+            {launchLabel}
+          </p>
         </div>
       </div>
     </div>

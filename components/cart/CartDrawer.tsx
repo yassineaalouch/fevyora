@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import { LineSize } from "@/components/cart/LineSize";
 import { FillImage } from "@/components/catalog/FillImage";
 import { closeCartDrawer, useCartDrawerOpen } from "@/lib/cart-ui";
 import { formatPrice } from "@/lib/format";
 import { productHref, useLiveProducts } from "@/lib/live";
-import { removeFromCart, setQuantity, useCart } from "@/lib/shop";
+import { MAX_QUANTITY, lineKey, removeFromCart, setQuantity, useCart } from "@/lib/shop";
 
 const slideEase = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -20,7 +21,7 @@ export function CartDrawer() {
   const lines = cart
     .map((line) => {
       const product = catalog.find((item) => item.slug === line.slug);
-      return product ? { ...line, product } : null;
+      return product ? { ...line, key: lineKey(line), product } : null;
     })
     .filter((line): line is NonNullable<typeof line> => line !== null);
 
@@ -50,7 +51,7 @@ export function CartDrawer() {
       role="dialog"
       aria-modal={open}
       aria-label="Panier"
-      aria-hidden={!open}
+      inert={!open}
     >
       <button
         type="button"
@@ -63,8 +64,8 @@ export function CartDrawer() {
         onClick={closeCartDrawer}
       />
       <div
-        className={`absolute inset-y-0 right-0 flex w-[min(100%,24rem)] flex-col bg-cream text-ink shadow-2xl transition-transform duration-400 will-change-transform ${
-          open ? "translate-x-0" : "translate-x-full"
+        className={`absolute inset-y-0 right-0 flex w-[min(100%,24rem)] flex-col bg-cream text-ink transition-transform duration-400 will-change-transform ${
+          open ? "translate-x-0 shadow-2xl" : "translate-x-full"
         }`}
         style={{ transitionTimingFunction: slideEase }}
       >
@@ -98,7 +99,7 @@ export function CartDrawer() {
             <Link
               href="/boutique"
               onClick={closeCartDrawer}
-              className="mt-6 inline-flex rounded-full bg-burgundy px-5 py-2.5 text-sm text-ivory transition hover:bg-wine"
+              className="mt-6 inline-flex rounded-[6px] bg-burgundy px-5 py-2.5 text-sm text-ivory transition hover:bg-wine"
             >
               Découvrir la boutique
             </Link>
@@ -107,11 +108,11 @@ export function CartDrawer() {
           <>
             <ul className="flex-1 overflow-y-auto px-5">
               {lines.map((line) => (
-                <li key={line.slug} className="flex gap-3 border-b border-ink/10 py-4">
+                <li key={line.key} className="flex gap-3 border-b border-ink/10 py-4">
                   <Link
                     href={productHref(line.slug)}
                     onClick={closeCartDrawer}
-                    className="relative h-24 w-[4.5rem] shrink-0 overflow-hidden rounded-xl bg-beige"
+                    className="relative h-24 w-[4.5rem] shrink-0 overflow-hidden rounded-[6px] bg-beige"
                   >
                     <FillImage src={line.product.image} alt="" sizes="72px" />
                   </Link>
@@ -123,24 +124,24 @@ export function CartDrawer() {
                             {line.product.name}
                           </Link>
                         </h2>
-                        <p className="mt-1 text-sm text-muted">{formatPrice(line.product.price)}</p>
+                        <LineSize lineKey={line.key} size={line.size} product={line.product} />
                       </div>
                       <button
                         type="button"
                         aria-label={`Retirer ${line.product.name}`}
-                        onClick={() => removeFromCart(line.slug)}
+                        onClick={() => removeFromCart(line.key)}
                         className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted hover:bg-ivory hover:text-burgundy"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
                     <div className="mt-auto flex items-center justify-between pt-2">
-                      <div className="inline-flex items-center rounded-full border border-beige bg-ivory">
+                      <div className="inline-flex items-center rounded-[6px] border border-ink/15">
                         <button
                           type="button"
                           aria-label="Diminuer la quantité"
                           className="grid h-8 w-8 place-items-center"
-                          onClick={() => setQuantity(line.slug, line.quantity - 1)}
+                          onClick={() => setQuantity(line.key, line.quantity - 1)}
                         >
                           <Minus className="h-3 w-3" />
                         </button>
@@ -149,7 +150,8 @@ export function CartDrawer() {
                           type="button"
                           aria-label="Augmenter la quantité"
                           className="grid h-8 w-8 place-items-center"
-                          onClick={() => setQuantity(line.slug, line.quantity + 1)}
+                          disabled={line.quantity >= MAX_QUANTITY}
+                          onClick={() => setQuantity(line.key, line.quantity + 1)}
                         >
                           <Plus className="h-3 w-3" />
                         </button>
@@ -166,11 +168,11 @@ export function CartDrawer() {
                 <span className="text-muted">Sous-total</span>
                 <span className="font-medium">{formatPrice(total)}</span>
               </p>
-              <p className="mt-1 text-xs text-muted">Livraison confirmée avant l&apos;envoi.</p>
+              <p className="mt-1 text-xs text-muted">Livraison gratuite, paiement à la livraison.</p>
               <Link
                 href="/panier"
                 onClick={closeCartDrawer}
-                className="mt-4 flex h-12 items-center justify-center rounded-full bg-burgundy text-sm text-ivory transition hover:bg-wine"
+                className="btn-primary mt-4 w-full"
               >
                 Commander
               </Link>

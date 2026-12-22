@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { changePassword, updateProfile, useAccount } from "@/lib/account";
 
-const field = "mt-1.5 h-11 w-full rounded-full border border-beige bg-white px-4 outline-none";
+const field = "mt-1.5 h-11 w-full rounded-[6px] border border-beige bg-white px-4 outline-none";
 
 export function SettingsPanel() {
   const { ready, profile } = useAccount();
@@ -50,17 +50,17 @@ export function SettingsPanel() {
 
   return (
     <div className="grid gap-5">
-      <form onSubmit={saveProfile} className="grid gap-3 rounded-[24px] bg-ivory p-5">
+      <form onSubmit={saveProfile} className="grid gap-3 rounded-[10px] bg-ivory p-5">
         <p className="font-serif text-2xl">Profil</p>
         <label className="text-sm">Nom<input name="fullName" required defaultValue={profile.fullName} className={field} /></label>
         <label className="text-sm">Téléphone<input name="phone" type="tel" required defaultValue={profile.phone} className={field} /></label>
         <p className="text-sm text-muted">{profile.email}</p>
-        <button type="submit" disabled={pending} className="rounded-full bg-burgundy px-5 py-3 text-sm text-ivory disabled:opacity-60">Enregistrer</button>
+        <button type="submit" disabled={pending} className="rounded-[6px] bg-burgundy px-5 py-3 text-sm text-ivory disabled:opacity-60">Enregistrer</button>
       </form>
-      <form onSubmit={savePassword} className="grid gap-3 rounded-[24px] bg-ivory p-5">
+      <form onSubmit={savePassword} className="grid gap-3 rounded-[10px] bg-ivory p-5">
         <p className="font-serif text-2xl">Mot de passe</p>
         <label className="text-sm">Nouveau mot de passe<input name="password" type="password" required minLength={8} autoComplete="new-password" className={field} /></label>
-        <button type="submit" disabled={pending} className="rounded-full border border-burgundy/35 px-5 py-3 text-sm text-burgundy disabled:opacity-60">Modifier</button>
+        <button type="submit" disabled={pending} className="rounded-[6px] border border-burgundy/35 px-5 py-3 text-sm text-burgundy disabled:opacity-60">Modifier</button>
       </form>
       {error ? <p role="alert" className="text-sm text-burgundy">{error}</p> : null}
       {info ? <p role="status" className="text-sm text-ink">{info}</p> : null}

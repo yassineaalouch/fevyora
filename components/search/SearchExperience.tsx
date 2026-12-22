@@ -46,11 +46,11 @@ export function SearchExperience() {
           value={value}
           onChange={(event) => setValue(event.target.value)}
           placeholder="Rechercher un article..."
-          className="h-12 flex-1 rounded-full border border-beige bg-ivory px-5 text-base outline-none"
+          className="h-12 flex-1 rounded-[6px] border border-beige bg-ivory px-5 text-base outline-none"
         />
         <button
           type="submit"
-          className="h-12 rounded-full bg-burgundy px-6 text-sm text-ivory transition hover:bg-wine"
+          className="h-12 rounded-[6px] bg-burgundy px-6 text-sm text-ivory transition hover:bg-wine"
         >
           Rechercher
         </button>

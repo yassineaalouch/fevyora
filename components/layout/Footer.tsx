@@ -3,6 +3,7 @@ import { Logo } from "@/components/brand/Logo";
 import { SocialIcon } from "@/components/icons/BrandIcons";
 import { Container } from "@/components/ui/Container";
 import { socialLinks } from "@/lib/data";
+import { whatsappDisplay, whatsappHref } from "@/lib/site";
 
 const usefulLinks = [
   { href: "/boutique", label: "Boutique" },
@@ -37,8 +38,21 @@ export function Footer() {
         <div>
           <p className="font-serif text-xl">Notre service</p>
           <ul className="mt-4 space-y-2.5 text-sm text-muted">
-            <li>Livraison partout au Maroc</li>
-            <li>Paiement à la livraison</li>
+            <li>
+              <Link href="/livraison" className="transition hover:text-ink">
+                Livraison et paiement
+              </Link>
+            </li>
+            <li>
+              <Link href="/confidentialite" className="transition hover:text-ink">
+                Confidentialité
+              </Link>
+            </li>
+            <li>
+              <a href={whatsappHref} target="_blank" rel="noreferrer" className="transition hover:text-ink">
+                WhatsApp · {whatsappDisplay}
+              </a>
+            </li>
             <li>
               <Link href="/contact" className="transition hover:text-ink">
                 Écrire au service client
@@ -74,8 +88,8 @@ export function Footer() {
 
       <div className="border-t border-ink/10">
         <Container className="flex flex-col gap-2 py-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:text-sm">
-          <p>© 2026 FEVYORA. Tous droits réservés.</p>
-          <p>Conçu avec ♥ au Maroc</p>
+          <p>© {new Date().getFullYear()} FEVYORA. Tous droits réservés.</p>
+          <p>Livraison gratuite partout au Maroc</p>
         </Container>
       </div>
     </footer>

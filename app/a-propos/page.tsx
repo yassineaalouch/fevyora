@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { EditorialHeader } from "@/components/catalog/EditorialHeader";
 import { Container } from "@/components/ui/Container";
-import { images } from "@/lib/data";
+import { productBySlug } from "@/lib/home";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -27,6 +27,7 @@ const values = [
 ];
 
 export default function AboutPage() {
+  const cape = productBySlug("cape-noire");
   return (
     <>
       <EditorialHeader
@@ -35,13 +36,13 @@ export default function AboutPage() {
         text="FEVYORA habille une modestie moderne : présente, confortable, et résolument actuelle."
       />
       <Container className="grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-16">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-cream-deep">
           <Image
-            src={images.fabric}
-            alt="Velours bordeaux, matière signature de FEVYORA"
+            src={cape.image}
+            alt={cape.imageAlt}
             fill
             sizes="(min-width: 1024px) 45vw, 100vw"
-            className="object-cover"
+            className="object-cover object-top"
           />
         </div>
         <div>
@@ -64,9 +65,9 @@ export default function AboutPage() {
           </dl>
           <Link
             href="/contact"
-            className="mt-8 inline-flex rounded-full bg-burgundy px-6 py-3 text-sm text-ivory transition hover:bg-wine"
+            className="mt-8 inline-flex rounded-[6px] bg-burgundy px-6 py-3 text-sm text-ivory transition hover:bg-wine"
           >
-            Écrire à la maison
+            Nous écrire
           </Link>
         </div>
       </Container>

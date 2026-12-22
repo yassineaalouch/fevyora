@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
 import { BoutiqueCatalog } from "@/components/boutique/BoutiqueCatalog";
-import { BoutiqueHero } from "@/components/boutique/BoutiqueHero";
-import { BoutiqueNewsletter } from "@/components/boutique/BoutiqueNewsletter";
 import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Boutique",
   description:
-    "Découvrez la boutique FEVYORA : abayas, ensembles, jupes et manteaux. Mode modeste moderne, livraison partout au Maroc.",
+    "Manteaux, capes, ensembles, jupes et maille FEVYORA. Livraison gratuite partout au Maroc, paiement à la livraison.",
 };
 
 export default function BoutiquePage() {
   return (
-    <>
-      <BoutiqueHero />
-      <Container className="py-10 lg:py-14">
-        <BoutiqueCatalog />
-        <div className="mt-12">
-          <BoutiqueNewsletter />
-        </div>
-      </Container>
-    </>
+    <Container className="pt-8 pb-16 lg:pt-14 lg:pb-24">
+      <h1 className="font-serif text-4xl text-ink lg:text-6xl">La boutique</h1>
+      <p className="mt-2 mb-6 text-sm text-muted lg:mb-10">Livraison gratuite partout au Maroc, paiement à la réception.</p>
+      <BoutiqueCatalog />
+    </Container>
   );
 }

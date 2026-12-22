@@ -7,7 +7,7 @@ import { listFavorites, login, recover, referredBy, signup, syncFavorite } from 
 import { metaTrack } from "@/lib/meta";
 import { getWishSnapshot, replaceWishlist } from "@/lib/shop";
 
-const field = "mt-1.5 h-11 w-full rounded-full border border-beige bg-white px-4 outline-none";
+const field = "mt-1.5 h-11 w-full rounded-[6px] border border-beige bg-white px-4 outline-none";
 
 async function mergeFavorites() {
   const remote = await listFavorites();
@@ -65,7 +65,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
   };
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-3 rounded-[28px] bg-ivory p-5 sm:p-6">
+    <form onSubmit={onSubmit} className="grid gap-3 rounded-[10px] bg-ivory p-5 sm:p-6">
       <p className="font-serif text-3xl text-ink">{forgot ? "Mot de passe oublié" : mode === "signup" ? "Créer un compte" : "Connexion"}</p>
       {mode === "signup" && !forgot ? (
         <>
@@ -88,7 +88,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       {mode === "signup" && referredBy() ? <p className="text-sm text-muted">Code parrain : {referredBy()}</p> : null}
       {error ? <p role="alert" className="text-sm text-burgundy">{error}</p> : null}
       {info ? <p role="status" className="text-sm text-ink">{info}</p> : null}
-      <button type="submit" disabled={pending} className="mt-1 rounded-full bg-burgundy px-5 py-3 text-sm text-ivory disabled:opacity-60">
+      <button type="submit" disabled={pending} className="mt-1 rounded-[6px] bg-burgundy px-5 py-3 text-sm text-ivory disabled:opacity-60">
         {pending ? "Envoi..." : forgot ? "Envoyer le lien" : mode === "signup" ? "Créer mon compte" : "Se connecter"}
       </button>
       <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">

@@ -1,60 +1,47 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
-import { MobileCatalog } from "@/components/catalog/MobileCatalog";
-import { EditorialHeader } from "@/components/catalog/EditorialHeader";
 import { Container } from "@/components/ui/Container";
-import { collections } from "@/lib/data";
+import { collections, getProductsByCollection } from "@/lib/data";
+import { groupProducts } from "@/lib/families";
 
 export const metadata: Metadata = {
   title: "Collections",
-  description:
-    "Abayas et robes, ensembles, jupes et tops, vestes et manteaux. Les collections FEVYORA.",
+  description: "Ensembles, jupes et tops, vestes et manteaux : les collections FEVYORA.",
 };
 
 export default function CollectionsPage() {
   return (
-    <>
-      <div className="lg:hidden">
-        <div className="flex items-center justify-between px-4 pt-2">
-          <h1 className="font-serif text-2xl text-ink">Collections</h1>
-        </div>
-        <MobileCatalog />
-      </div>
-      <div className="hidden lg:block">
-      <EditorialHeader
-        eyebrow="Collections"
-        title="Des pièces uniques pour chaque moment"
-        text="Quatre familles, une même exigence : une mode modeste moderne, confortable et précise."
-      />
-      <Container className="grid gap-8 py-14 sm:grid-cols-2 lg:py-16">
-        {collections.map((collection) => (
-          <Link
-            key={collection.slug}
-            href={`/collections/${collection.slug}`}
-            className="group overflow-hidden rounded-[24px] bg-ivory"
-          >
-            <div className="relative aspect-[4/5] overflow-hidden">
-              <Image
-                src={collection.image}
-                alt={collection.imageAlt}
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover transition duration-700 group-hover:scale-[1.03]"
-              />
-            </div>
-            <div className="flex items-end justify-between gap-4 px-5 py-5">
-              <div>
-                <h2 className="font-serif text-3xl text-ink">{collection.name}</h2>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">{collection.description}</p>
-              </div>
-              <ArrowRight className="mb-1 h-4 w-4 shrink-0" aria-hidden="true" />
-            </div>
-          </Link>
-        ))}
-      </Container>
-      </div>
-    </>
+    <Container className="pt-8 pb-16 lg:pt-14 lg:pb-24">
+      <h1 className="font-serif text-4xl text-ink lg:text-6xl">Collections</h1>
+      <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+        {collections.map((collection, index) => {
+          const count = groupProducts(getProductsByCollection(collection.slug)).length;
+          return (
+            <li key={collection.slug}>
+              <Link href={`/collections/${collection.slug}`} className="group block">
+                <span className="relative block aspect-[3/4] overflow-hidden rounded-[6px] bg-cream-deep">
+                  <Image
+                    src={collection.image}
+                    alt={collection.imageAlt}
+                    fill
+                    loading={index === 0 ? "eager" : "lazy"}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover object-top transition duration-700 group-hover:scale-[1.02]"
+                  />
+                </span>
+                <span className="mt-4 flex items-baseline justify-between gap-4">
+                  <span className="font-serif text-2xl text-ink group-hover:text-burgundy lg:text-3xl">{collection.name}</span>
+                  <span className="shrink-0 text-sm text-muted">
+                    {count} modèle{count > 1 ? "s" : ""}
+                  </span>
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-muted">{collection.description}</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </Container>
   );
 }

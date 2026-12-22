@@ -1,4 +1,4 @@
-import type { Benefit, Collection, HeroSlide, NavLink, Product } from "@/lib/types";
+import type { Benefit, Collection, NavLink, Product } from "@/lib/types";
 import { catalogProducts } from "@/lib/catalog";
 
 function pageImage(filename: string) {
@@ -24,102 +24,49 @@ export const images = {
   productCoat: pageImage("boutique prodact image3.webp"),
 } as const;
 
-export const heroSlides: HeroSlide[] = [
-  {
-    id: "burgundy",
-    eyebrow: "New collection",
-    title: ["Modern", "Modest Style"],
-    description: "Élégance intemporelle,\npour une femme d'aujourd'hui.",
-    cta: "Découvrir la collection",
-    href: "/collections",
-    image: "/images/home/hero-burgundy.jpg",
-    imageAlt:
-      "Femme en robe longue bordeaux et hijab assorti, sac crème, dans une galerie d'arches",
-  },
-  {
-    id: "ivoire",
-    eyebrow: "Les ensembles",
-    title: ["Lumière", "Ivoire"],
-    description: "Des silhouettes fluides,\npensées pour le quotidien.",
-    cta: "Voir les ensembles",
-    href: "/collections/ensembles",
-    image: "/images/home/hero-ivoire.jpg",
-    imageAlt: "Femme en robe longue ivoire et hijab assorti, dans une galerie d'arches",
-  },
-  {
-    id: "olive",
-    eyebrow: "Cette saison",
-    title: ["Coupes", "Enveloppantes"],
-    description: "Manteaux, capes et trenches,\nlivrés partout au Maroc.",
-    cta: "Découvrir les manteaux",
-    href: "/collections/vestes-manteaux",
-    image: "/images/home/hero-olive.jpg",
-    imageAlt: "Femme en robe longue olive et hijab assorti, dans une colonnade de pierre",
-  },
-];
-
 export const benefits: Benefit[] = [
-  {
-    title: "Qualité Premium",
-    text: "Des tissus d'exception",
-    icon: "gem",
-  },
-  {
-    title: "Livraison partout au Maroc",
-    text: "Expédition vers toutes les villes",
-    icon: "truck",
-  },
-  {
-    title: "Paiement à la livraison",
-    text: "En espèces",
-    icon: "shield",
-  },
-  {
-    title: "Service client dédié",
-    text: "Toujours à votre écoute",
-    icon: "headset",
-  },
+  { title: "Livraison gratuite", text: "Partout au Maroc", icon: "truck" },
+  { title: "Paiement à la livraison", text: "En espèces, à la réception", icon: "wallet" },
+  { title: "Commande confirmée par téléphone", text: "Nous vous appelons avant l'envoi", icon: "phone" },
 ];
+function photoOf(slug: string) {
+  const product = catalogProducts.find((item) => item.slug === slug);
+  if (!product) throw new Error(`Produit introuvable : ${slug}`);
+  return { image: product.image, imageAlt: product.imageAlt };
+}
 
-export const collections: Collection[] = [
+const allCollections: Collection[] = [
   {
-    slug: "abayas-robes",
-    name: "Abayas & Robes",
-    description:
-      "Des silhouettes longues et fluides, avec des détails contemporains : volants, tombés amples et finitions soignées.",
-    image: images.abayas,
-    imageAlt:
-      "Femme en hijab noir, blouse bordeaux à volants et longue jupe noire sous une arche",
+    slug: "vestes-manteaux",
+    name: "Vestes & Manteaux",
+    description: "Manteaux ceinturés, capes à capuche, trenchs et vestes courtes.",
+    ...photoOf("manteau-bordeaux"),
   },
   {
     slug: "ensembles",
     name: "Ensembles",
-    description:
-      "Vestes courtes, jupes volumineuses et harmonies de tons pour une allure complète, élégante sans effort.",
-    image: images.ensembles,
-    imageAlt:
-      "Femme en hijab ivoire, veste courte boutonnée et longue jupe chocolat",
+    description: "Une veste, une jupe ou un pantalon, déjà accordés.",
+    ...photoOf("ensemble-saharienne-ivoire"),
   },
   {
     slug: "jupes-tops",
     name: "Jupes & Tops",
-    description:
-      "Des volumes doux et des hauts raffinés, à porter ensemble ou à composer selon le moment.",
-    image: images.jupes,
-    imageAlt:
-      "Femme en hijab olive, blouse olive et longue jupe ivoire avec ceinture chaîne",
+    description: "Jupes midi à carreaux, polos et pulls en maille.",
+    ...photoOf("jupe-tartan-marron"),
   },
   {
-    slug: "vestes-manteaux",
-    name: "Vestes & Manteaux",
-    description:
-      "Des coupes nettes et des matières enveloppantes pour prolonger la saison avec caractère.",
-    image: images.manteaux,
-    imageAlt:
-      "Femme en hijab noir portant un long manteau bordeaux sur une robe noire",
+    slug: "abayas-robes",
+    name: "Abayas & Robes",
+    description: "Des silhouettes longues et fluides.",
+    image: images.abayas,
+    imageAlt: "Femme en hijab noir, blouse bordeaux à volants et longue jupe noire sous une arche",
   },
 ];
 
+/** Une collection n'apparaît sur le site que si elle contient au moins une pièce. */
+export const collections = allCollections.filter((collection) =>
+  catalogProducts.some((product) => product.collection === collection.slug),
+);
 export const catalogColors = [
   { id: "noir", label: "Noir", hex: "#2a2422" },
   { id: "ivoire", label: "Ivoire", hex: "#f4e7da" },
@@ -135,12 +82,10 @@ export const catalogColors = [
   { id: "lavande", label: "Lavande", hex: "#a3a8be" },
 ] as const;
 
-export const catalogSizes = ["XS", "S", "M", "L", "XL", "XXL"] as const;
-
 export const products: Product[] = catalogProducts;
 
 export const boutiqueLinks: NavLink[] = [
-  { href: "/boutique", label: "Nouveautés" },
+  { href: "/boutique", label: "Toute la boutique" },
   ...collections.map((collection) => ({
     href: `/collections/${collection.slug}`,
     label: collection.name,

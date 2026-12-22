@@ -16,6 +16,7 @@ type WorkerContext = {
 type ItemRequest = {
   slug?: unknown;
   quantity?: unknown;
+  size?: unknown;
 };
 
 type Address = {
@@ -199,6 +200,7 @@ export default {
     const path = url.pathname.replace(/\/$/, "") || "/";
 
     if (request.method === "POST" && path === "/orders") return placeOrder(request, env, ctx);
+    if (request.method === "POST" && path === "/contact") return saveMessage(request, env);
     if (request.method === "POST" && path === "/meta") return trackMeta(request, env, ctx);
     if (request.method === "GET" && path === "/products") return listPublicProducts(env);
     if (request.method === "POST" && path === "/coupons/quote") return quoteCouponRoute(request, env);
@@ -450,6 +452,26 @@ async function referral(request: Request, env: Env) {
   return json({ code, count });
 }
 
+async function saveMessage(request: Request, env: Env) {
+  const body = await readBody(request);
+  if (!body) return json({ error: "Message illisible." }, 400);
+  // Champ caché : seuls les robots le remplissent.
+  if (text(body.website, 200)) return json({ ok: true });
+  const name = text(body.name, 80);
+  const contact = text(body.contact, 120);
+  const message = text(body.message, 1500);
+  if (name.length < 2 || message.length < 5 || (!contact.includes("@") && digits(contact).length < 8)) {
+    return json({ error: "Nom, contact et message sont obligatoires." }, 400);
+  }
+  const response = await fetch(`${env.SUPABASE_URL}/rest/v1/fevyora_messages`, {
+    method: "POST",
+    headers: { ...serviceHeaders(env), Prefer: "return=minimal" },
+    body: JSON.stringify({ name, contact, message }),
+  });
+  if (!response.ok) return json({ error: "Le message n'a pas pu être enregistré." }, 502);
+  return json({ ok: true }, 201);
+}
+
 async function trackMeta(request: Request, env: Env, ctx: WorkerContext) {
   const body = await readBody(request);
   if (!body) return json({ ok: false }, 400);
@@ -483,7 +505,8 @@ async function placeOrder(request: Request, env: Env, ctx: WorkerContext) {
     if (!product || quantity < 1 || quantity > 5) {
       return json({ error: "Un article de la commande est invalide." }, 400);
     }
-    items.push({ slug, name: product.name, quantity, unitPrice: product.price });
+    const size = text(raw.size, 20);
+    items.push({ slug, name: product.name, quantity, unitPrice: product.price, ...(size ? { size } : {}) });
   }
   const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
   const quoted = await quoteCoupon(env, text(body.coupon, 20), subtotal);

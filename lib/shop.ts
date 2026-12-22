@@ -8,7 +8,15 @@ import { trackCart } from "@/lib/track";
 export type CartLine = {
   slug: string;
   quantity: number;
+  /** Absente seulement sur les paniers enregistrés avant l'ajout des tailles. */
+  size?: string;
 };
+
+export const MAX_QUANTITY = 5;
+
+export function lineKey(line: { slug: string; size?: string }) {
+  return `${line.slug}::${line.size ?? ""}`;
+}
 
 const CART_KEY = "velora-cart";
 const WISH_KEY = "velora-wishlist";
@@ -27,8 +35,9 @@ function emit() {
 
 function isCartLine(value: unknown): value is CartLine {
   if (!value || typeof value !== "object") return false;
-  const line = value as { slug?: unknown; quantity?: unknown };
+  const line = value as { slug?: unknown; quantity?: unknown; size?: unknown };
   return (
+    (line.size === undefined || typeof line.size === "string") &&
     typeof line.slug === "string" &&
     typeof line.quantity === "number" &&
     Number.isFinite(line.quantity) &&
@@ -94,39 +103,61 @@ export function getServerWishSnapshot() {
   return SERVER_WISH;
 }
 
-export function addToCart(slug: string) {
+export function addToCart(slug: string, size: string) {
   hydrate();
-  const existing = cartSnapshot.find((line) => line.slug === slug);
+  const key = lineKey({ slug, size });
+  const existing = cartSnapshot.find((line) => lineKey(line) === key);
+  if (existing && existing.quantity >= MAX_QUANTITY) return;
   cartSnapshot = existing
     ? cartSnapshot.map((line) =>
-        line.slug === slug ? { ...line, quantity: line.quantity + 1 } : line,
+        lineKey(line) === key ? { ...line, quantity: line.quantity + 1 } : line,
       )
-    : [...cartSnapshot, { slug, quantity: 1 }];
+    : [...cartSnapshot, { slug, size, quantity: 1 }];
   persist();
   trackCart("add_cart", slug);
   void metaAddToCart(slug);
 }
 
-export function setQuantity(slug: string, quantity: number) {
+export function setQuantity(key: string, quantity: number) {
   hydrate();
-  const current = cartSnapshot.find((line) => line.slug === slug)?.quantity ?? 0;
+  const target = cartSnapshot.find((line) => lineKey(line) === key);
+  if (!target) return;
+  const next = Math.min(quantity, MAX_QUANTITY);
   cartSnapshot =
-    quantity <= 0
-      ? cartSnapshot.filter((line) => line.slug !== slug)
+    next <= 0
+      ? cartSnapshot.filter((line) => lineKey(line) !== key)
       : cartSnapshot.map((line) =>
-          line.slug === slug ? { ...line, quantity } : line,
+          lineKey(line) === key ? { ...line, quantity: next } : line,
         );
   persist();
-  if (quantity > current) {
-    trackCart("add_cart", slug);
-    void metaAddToCart(slug, quantity - current);
-  } else if (quantity < current) trackCart("remove_cart", slug);
+  if (next > target.quantity) {
+    trackCart("add_cart", target.slug);
+    void metaAddToCart(target.slug, next - target.quantity);
+  } else if (next < target.quantity) trackCart("remove_cart", target.slug);
 }
 
-export function removeFromCart(slug: string) {
-  setQuantity(slug, 0);
+/** Change la taille d'une ligne et la fusionne avec une ligne identique. */
+export function setLineSize(key: string, size: string) {
+  hydrate();
+  const target = cartSnapshot.find((line) => lineKey(line) === key);
+  if (!target || target.size === size) return;
+  const nextKey = lineKey({ slug: target.slug, size });
+  const twin = cartSnapshot.find((line) => lineKey(line) === nextKey);
+  cartSnapshot = twin
+    ? cartSnapshot
+        .filter((line) => lineKey(line) !== key)
+        .map((line) =>
+          lineKey(line) === nextKey
+            ? { ...line, quantity: Math.min(MAX_QUANTITY, line.quantity + target.quantity) }
+            : line,
+        )
+    : cartSnapshot.map((line) => (lineKey(line) === key ? { ...line, size } : line));
+  persist();
 }
 
+export function removeFromCart(key: string) {
+  setQuantity(key, 0);
+}
 export function clearCart(options?: { track?: boolean }) {
   hydrate();
   const slugs = options?.track === false ? [] : cartSnapshot.map((line) => line.slug);

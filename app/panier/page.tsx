@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function CartPage() {
   return (
     <>
-      <div className="px-4 pt-3 lg:hidden">
+      <div className="px-5 pt-3 sm:px-8 lg:hidden">
         <h1 className="font-serif text-2xl text-ink">Panier</h1>
       </div>
       <div className="hidden lg:block">

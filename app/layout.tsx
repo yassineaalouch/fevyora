@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Great_Vibes, Outfit } from "next/font/google";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { QuickAdd } from "@/components/cart/QuickAdd";
 import { LaunchGate } from "@/components/launch/LaunchGate";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Footer } from "@/components/layout/Footer";
@@ -8,6 +9,7 @@ import { Header } from "@/components/layout/Header";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { MetaPixel } from "@/components/track/MetaPixel";
 import { VisitTracker } from "@/components/track/VisitTracker";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -24,24 +26,18 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const script = Great_Vibes({
-  subsets: ["latin", "latin-ext"],
-  weight: "400",
-  variable: "--font-great-vibes",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "FEVYORA | More than fashion.",
     template: "%s | FEVYORA",
   },
   description:
-    "FEVYORA, maison de mode modeste moderne pour femmes au Maroc. Abayas, robes, ensembles, jupes et manteaux. Élégance, confort et confiance.",
+    "Manteaux, capes, ensembles et jupes FEVYORA pour femmes. Livraison gratuite partout au Maroc, paiement à la livraison.",
   openGraph: {
     title: "FEVYORA | More than fashion.",
     description:
-      "Mode modeste premium, contemporaine et élégante. Livraison partout au Maroc.",
+      "Manteaux, capes, ensembles et jupes. Livraison gratuite partout au Maroc, paiement à la livraison.",
     locale: "fr_MA",
     type: "website",
   },
@@ -52,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="fr"
       data-scroll-behavior="smooth"
-      className={`${outfit.variable} ${cormorant.variable} ${script.variable} h-full antialiased`}
+      className={`${outfit.variable} ${cormorant.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-cream text-ink">
         <LaunchGate>
@@ -70,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <MobileTabBar />
           <CartDrawer />
+          <QuickAdd />
           <VisitTracker />
         </LaunchGate>
         <MetaPixel />

@@ -4,21 +4,27 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { accessToken, getSession, listAddresses } from "@/lib/account";
 import { apiBase } from "@/lib/api";
 import { metaAddPaymentInfo, metaBrowserIds, metaPurchase, newMetaEventId } from "@/lib/meta";
+
 type Line = {
   slug: string;
   quantity: number;
+  size?: string;
 };
+
+export type PlacedOrder = { id: string | null; total: number; firstName: string; phone: string };
 
 export function OrderForm({
   lines,
   coupon,
   onSuccess,
   value,
+  blocked = "",
 }: {
   lines: Line[];
   coupon?: string;
-  onSuccess: () => void;
+  onSuccess: (order: PlacedOrder) => void;
   value: number;
+  blocked?: string;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [pending, setPending] = useState(false);
@@ -44,7 +50,8 @@ export function OrderForm({
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setError("");
+    setError(blocked);
+    if (blocked) return;
 
     const endpoint = `${apiBase()}/orders`;
     if (!endpoint) {
@@ -79,7 +86,7 @@ export function OrderForm({
           fbc: browserIds.fbc,
         }),
       });
-      const payload = (await response.json()) as { error?: string; total?: number };
+      const payload = (await response.json()) as { error?: string; id?: string | null; total?: number };
       if (!response.ok) {
         setError(payload.error || "La commande n'a pas pu être envoyée.");
         return;
@@ -89,7 +96,12 @@ export function OrderForm({
         value: typeof payload.total === "number" ? payload.total : value,
         items: lines,
       });
-      onSuccess();
+      onSuccess({
+        id: payload.id ?? null,
+        total: typeof payload.total === "number" ? payload.total : value,
+        firstName: String(form.get("customerName") ?? "").trim().split(/\s+/)[0],
+        phone: String(form.get("phone") ?? "").trim(),
+      });
     } catch {
       setError("La connexion au service de commande a échoué.");
     } finally {
@@ -101,30 +113,30 @@ export function OrderForm({
     <form ref={formRef} onSubmit={onSubmit} className="mt-6 grid gap-3">
       <label className="grid gap-1 text-sm">
         Nom
-        <input name="customerName" required autoComplete="name" className="h-11 rounded-full border border-beige bg-white px-4" />
+        <input name="customerName" required autoComplete="name" className="field" />
       </label>
       <label className="grid gap-1 text-sm">
         Téléphone
-        <input name="phone" type="tel" required autoComplete="tel" className="h-11 rounded-full border border-beige bg-white px-4" />
+        <input name="phone" type="tel" required autoComplete="tel" className="field" />
       </label>
       <label className="grid gap-1 text-sm">
         Ville
-        <input name="city" required autoComplete="address-level2" className="h-11 rounded-full border border-beige bg-white px-4" />
+        <input name="city" required autoComplete="address-level2" className="field" />
       </label>
       <label className="grid gap-1 text-sm">
         Adresse
-        <input name="address" required autoComplete="street-address" className="h-11 rounded-full border border-beige bg-white px-4" />
+        <input name="address" required autoComplete="street-address" className="field" />
       </label>
       <label className="grid gap-1 text-sm">
         Note
-        <input name="note" className="h-11 rounded-full border border-beige bg-white px-4" />
+        <input name="note" placeholder="Facultatif" className="field" />
       </label>
       <button
         type="submit"
         disabled={pending}
-        className="mt-2 w-full rounded-full bg-burgundy px-5 py-3 text-sm text-ivory transition hover:bg-wine disabled:opacity-60"
+        className="btn-primary mt-2 w-full disabled:opacity-60"
       >
-        {pending ? "Envoi..." : "Passer la commande"}
+        {pending ? "Envoi..." : "Confirmer la commande"}
       </button>
       {error ? <p role="alert" className="text-sm text-burgundy">{error}</p> : null}
     </form>

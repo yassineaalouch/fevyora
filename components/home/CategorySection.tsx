@@ -1,41 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SectionTitle } from "@/components/home/SectionTitle";
 import { Container } from "@/components/ui/Container";
-import { homeCategories } from "@/lib/home";
+import { collections } from "@/lib/data";
 
 export function CategorySection() {
   return (
-    <section className="bg-cream pt-14 pb-6 sm:pt-16" aria-labelledby="shop-category-title">
+    <section className="pb-14 lg:pb-24" aria-labelledby="categories-title">
       <Container>
-        <SectionTitle id="shop-category-title">Shop by category</SectionTitle>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-          {homeCategories.map((category) => (
-            <Link
-              key={category.name}
-              href={category.href}
-              className="group relative overflow-hidden rounded-2xl bg-[#efe8e1]"
-            >
-              <div className="relative aspect-[3/4]">
+        <h2 id="categories-title" className="mb-7 font-serif text-3xl text-ink lg:mb-10 lg:text-5xl">
+          Les collections
+        </h2>
+        <ul className="grid gap-3 sm:grid-cols-3 lg:gap-6">
+          {collections.map((collection) => (
+            <li key={collection.slug}>
+              <Link
+                href={`/collections/${collection.slug}`}
+                className="group relative block aspect-[4/3] overflow-hidden rounded-[6px] bg-cream-deep sm:aspect-[3/4]"
+              >
                 <Image
-                  src={category.image}
-                  alt={category.imageAlt}
+                  src={collection.image}
+                  alt=""
                   fill
-                  sizes="(min-width: 1024px) 22vw, 45vw"
-                  className="object-cover object-top transition duration-700 ease-out group-hover:scale-[1.04]"
+                  sizes="(min-width: 640px) 33vw, 100vw"
+                  className="object-cover object-[center_12%] transition duration-700 group-hover:scale-[1.02]"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/70 via-ink/25 to-transparent" />
-                <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 sm:inset-x-4 sm:bottom-4">
-                  <span className="font-serif text-xl leading-none text-white sm:text-2xl">{category.name}</span>
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-ink transition group-hover:bg-burgundy group-hover:text-ivory">
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                </div>
-              </div>
-            </Link>
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 to-transparent px-4 pt-16 pb-4 font-serif text-2xl text-ivory lg:px-6 lg:pb-5 lg:text-3xl">
+                  {collection.name}
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );

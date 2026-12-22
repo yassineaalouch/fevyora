@@ -1,5 +1,5 @@
 /** Ouverture publique du site. Avant cette heure, seule la page d'attente s'affiche. */
-export const LAUNCH_AT = Date.parse("2026-12-23T21:00:00+01:00");
+export const LAUNCH_AT = Date.parse("2026-12-23T19:20:00+01:00");
 
 export function isLocalHost(hostname = "") {
   return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";

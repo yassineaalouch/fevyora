@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 
 let open = false;
+let quickAddSlug: string | null = null;
 const listeners = new Set<() => void>();
 
 function emit() {
@@ -11,6 +12,7 @@ function emit() {
 
 export function openCartDrawer() {
   open = true;
+  quickAddSlug = null;
   emit();
 }
 
@@ -21,6 +23,17 @@ export function closeCartDrawer() {
 
 export function toggleCartDrawer() {
   open = !open;
+  emit();
+}
+
+/** Ouvre le choix de la taille avant l'ajout au panier. */
+export function openQuickAdd(slug: string) {
+  quickAddSlug = slug;
+  emit();
+}
+
+export function closeQuickAdd() {
+  quickAddSlug = null;
   emit();
 }
 
@@ -35,4 +48,8 @@ export function getCartDrawerOpen() {
 
 export function useCartDrawerOpen() {
   return useSyncExternalStore(subscribeCartUi, getCartDrawerOpen, () => false);
+}
+
+export function useQuickAddSlug() {
+  return useSyncExternalStore(subscribeCartUi, () => quickAddSlug, () => null);
 }

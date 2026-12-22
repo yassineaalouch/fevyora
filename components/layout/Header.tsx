@@ -151,7 +151,7 @@ export function Header() {
               onClick={openCartDrawer}
             >
               <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.5} />
-              <span className="absolute -top-0.5 -right-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-burgundy px-1 text-[9px] leading-none text-ivory">
+              <span className="absolute -top-0.5 -right-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-[6px] bg-burgundy px-1 text-[9px] leading-none text-ivory">
                 {cartCountLabel(count)}
               </span>
             </button>
@@ -198,7 +198,7 @@ export function Header() {
                   {"action" in item && item.action === "cart" ? (
                     <button
                       type="button"
-                      className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-lg"
+                      className="flex w-full items-center justify-between rounded-[6px] px-4 py-3 text-lg"
                       onClick={() => {
                         setMenuOpen(false);
                         openCartDrawer();
@@ -215,7 +215,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                      className={`flex items-center justify-between rounded-2xl px-4 py-3 text-lg ${
+                      className={`flex items-center justify-between rounded-[6px] px-4 py-3 text-lg ${
                         isActive(pathname, item.href) ? "bg-ivory/15" : ""
                       }`}
                     >
@@ -279,12 +279,12 @@ function DesktopMenu({
         id={menuId}
         className={`absolute top-full left-1/2 z-20 w-56 -translate-x-1/2 pt-3 ${open ? "block" : "hidden"}`}
       >
-        <ul className="rounded-2xl border border-beige/80 bg-ivory p-2 shadow-[0_18px_40px_rgba(43,23,21,0.08)]">
+        <ul className="rounded-[6px] border border-beige/80 bg-ivory p-2 shadow-[0_18px_40px_rgba(43,23,21,0.08)]">
           {item.children?.map((child) => (
             <li key={child.href}>
               <Link
                 href={child.href}
-                className="block rounded-xl px-3 py-2.5 text-sm text-ink hover:bg-cream"
+                className="block rounded-[6px] px-3 py-2.5 text-sm text-ink hover:bg-cream"
                 onClick={onClose}
               >
                 {child.label}

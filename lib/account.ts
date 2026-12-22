@@ -28,7 +28,7 @@ export type AccountOrder = {
   city: string;
   address: string;
   note: string | null;
-  items: { slug: string; name: string; quantity: number; unitPrice: number }[];
+  items: { slug: string; name: string; quantity: number; unitPrice: number; size?: string }[];
   total: number;
 };
 

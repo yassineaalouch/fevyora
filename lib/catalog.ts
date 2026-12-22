@@ -4,7 +4,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "cape-ivoire",
     "name": "Cape ivoire",
-    "price": 230,
+    "price": 250,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20cap%20blanc%20casse/01%209dam.webp",
     "gallery": [
@@ -29,7 +29,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "cape-noire",
     "name": "Cape noire",
-    "price": 230,
+    "price": 250,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20cap%20noire/01%209dam.webp",
     "gallery": [
@@ -54,7 +54,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "cape-rose",
     "name": "Cape rose",
-    "price": 230,
+    "price": 250,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20cap%20rose/01%209dam.webp",
     "gallery": [
@@ -79,7 +79,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "cape-bordeaux",
     "name": "Cape bordeaux",
-    "price": 230,
+    "price": 250,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20cap%20bourgandi/01%209dam.webp",
     "gallery": [
@@ -104,7 +104,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "cape-marron",
     "name": "Cape marron",
-    "price": 230,
+    "price": 250,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20cap%20maron/01%209dam.webp",
     "gallery": [
@@ -129,7 +129,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "manteau-vert",
     "name": "Manteau vert",
-    "price": 250,
+    "price": 350,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20monto%20fur%20vert/01%209dam.webp",
     "gallery": [
@@ -154,7 +154,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "manteau-bleu",
     "name": "Manteau bleu",
-    "price": 250,
+    "price": 350,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20monto%20fur%20bleu/01%209dam.webp",
     "gallery": [
@@ -179,7 +179,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "manteau-bordeaux",
     "name": "Manteau bordeaux",
-    "price": 250,
+    "price": 350,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20monto%20fur%20bourgandi/01%209dam.webp",
     "gallery": [
@@ -204,7 +204,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "manteau-camel",
     "name": "Manteau camel",
-    "price": 250,
+    "price": 350,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20monto%20fur%20maron/01%209dam.webp",
     "gallery": [
@@ -354,7 +354,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "trench-en-jean",
     "name": "Trench en jean",
-    "price": 690,
+    "price": 490,
     "collection": "vestes-manteaux",
     "image": "/images/products/ensemble%20monto%20jin/01%209dam.webp",
     "gallery": [
@@ -379,7 +379,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "veste-cuir-ivoire",
     "name": "Veste cuir ivoire",
-    "price": 300,
+    "price": 350,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20jakita%20cuire%20blan%20casse/01%209dam.webp",
     "gallery": [
@@ -404,7 +404,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "veste-cuir-bordeaux",
     "name": "Veste cuir bordeaux",
-    "price": 300,
+    "price": 350,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20jakita%20cuire%20burgandi/01%209dam.webp",
     "gallery": [
@@ -429,7 +429,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "veste-cuir-marron",
     "name": "Veste cuir marron",
-    "price": 300,
+    "price": 350,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20jakita%20cuire%20maron/01%209dam.webp",
     "gallery": [
@@ -454,7 +454,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "veste-cuir-noire",
     "name": "Veste cuir noire",
-    "price": 300,
+    "price": 350,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%20jakita%20cuire%20noire/01%209dam.webp",
     "gallery": [
@@ -479,7 +479,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "veste-en-jean",
     "name": "Veste en jean",
-    "price": 280,
+    "price": 340,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%209amija%20jin/01%209dam.webp",
     "gallery": [
@@ -504,7 +504,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "gilet-vert",
     "name": "Gilet vert",
-    "price": 270,
+    "price": 300,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%209amija%20sofa%20khdr/01%209dam.webp",
     "gallery": [
@@ -529,7 +529,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "gilet-gris",
     "name": "Gilet gris",
-    "price": 270,
+    "price": 300,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%209amija%20sofa%20gris/01%209dam.webp",
     "gallery": [
@@ -554,7 +554,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "gilet-noir",
     "name": "Gilet noir",
-    "price": 270,
+    "price": 300,
     "collection": "vestes-manteaux",
     "image": "/images/products/piece%209amija%20sofa%20k7al/01%209dam.webp",
     "gallery": [
@@ -704,7 +704,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "ensemble-maille-ivoire",
     "name": "Ensemble maille ivoire",
-    "price": 300,
+    "price": 330,
     "collection": "ensembles",
     "image": "/images/products/ensemble%20beige%20liseret%20k7al/01%209dam.webp",
     "gallery": [
@@ -729,7 +729,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "ensemble-maille-bleu",
     "name": "Ensemble maille bleu",
-    "price": 450,
+    "price": 490,
     "collection": "ensembles",
     "image": "/images/products/ensemble%20tricot%20zra9/01%209dam.webp",
     "gallery": [
@@ -804,7 +804,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "ensemble-jean-ceinture",
     "name": "Ensemble jean ceinturé",
-    "price": 350,
+    "price": 390,
     "collection": "ensembles",
     "image": "/images/products/ensemble%20jin%20ceinture/01%209dam.webp",
     "gallery": [
@@ -854,7 +854,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "polo-ivoire",
     "name": "Polo ivoire",
-    "price": 290,
+    "price": 350,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20polo%20blanc/01%209dam.webp",
     "gallery": [
@@ -879,7 +879,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "polo-marine",
     "name": "Polo marine",
-    "price": 290,
+    "price": 350,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20polo%20bleu/01%209dam.webp",
     "gallery": [
@@ -904,7 +904,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "polo-bordeaux",
     "name": "Polo bordeaux",
-    "price": 290,
+    "price": 350,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20polo%20rouge/01%209dam.webp",
     "gallery": [
@@ -929,7 +929,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "pull-raye-bordeaux",
     "name": "Pull rayé bordeaux",
-    "price": 260,
+    "price": 290,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20grafata%20mkhateta%20bourgandi/01%209dam.webp",
     "gallery": [
@@ -954,7 +954,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "pull-raye-noir",
     "name": "Pull rayé noir",
-    "price": 260,
+    "price": 290,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20grafata%20mkhateta%20k7al/01%209dam.webp",
     "gallery": [
@@ -979,7 +979,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "pull-raye-gris",
     "name": "Pull rayé gris",
-    "price": 260,
+    "price": 290,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20grafata%20mkhateta%20gris/01%209dam.webp",
     "gallery": [
@@ -1004,7 +1004,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "pull-raye-marine",
     "name": "Pull rayé marine",
-    "price": 260,
+    "price": 290,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20grafata%20mkhateta%20zra9/01%209dam.webp",
     "gallery": [
@@ -1029,7 +1029,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "polo-ciel",
     "name": "Polo ciel",
-    "price": 260,
+    "price": 290,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20grafata%20ciel/01%209dam.webp",
     "gallery": [
@@ -1054,7 +1054,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "polo-taupe",
     "name": "Polo taupe",
-    "price": 260,
+    "price": 290,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20grafata%20taupe/01%209dam.webp",
     "gallery": [
@@ -1079,7 +1079,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "polo-marron",
     "name": "Polo marron",
-    "price": 260,
+    "price": 290,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20grafata%20maron/01%209dam.webp",
     "gallery": [
@@ -1104,7 +1104,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "pull-manches-courtes-bordeaux",
     "name": "Pull manches courtes bordeaux",
-    "price": 260,
+    "price": 280,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20grafata%20bla%20coul%20bourgandi/01%209dam.webp",
     "gallery": [
@@ -1129,7 +1129,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "pull-manches-courtes-marine",
     "name": "Pull manches courtes marine",
-    "price": 260,
+    "price": 280,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20grafata%20bla%20coul%20marine/01%209dam.webp",
     "gallery": [
@@ -1154,7 +1154,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "pull-manches-courtes-rose",
     "name": "Pull manches courtes rose",
-    "price": 260,
+    "price": 280,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20grafata%20bla%20coul%20rose/01%209dam.webp",
     "gallery": [
@@ -1229,7 +1229,7 @@ export const catalogProducts: Product[] = [
   {
     "slug": "jupe-en-jean",
     "name": "Jupe en jean",
-    "price": 340,
+    "price": 370,
     "collection": "jupes-tops",
     "image": "/images/products/piece%20saya%20jin/01%209dam.webp",
     "gallery": [

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { BenefitsSection } from "@/components/home/BenefitsSection";
-import { BestSellersSection } from "@/components/home/BestSellersSection";
 import { BrandStorySection } from "@/components/home/BrandStorySection";
 import { CategorySection } from "@/components/home/CategorySection";
+import { FabricFilm } from "@/components/home/FabricFilm";
 import { HeroSection } from "@/components/home/HeroSection";
-import { NewsletterSection } from "@/components/home/NewsletterSection";
-import { bestSellerPicks } from "@/lib/home";
+import { LookSection } from "@/components/home/LookSection";
+import { SignatureSection } from "@/components/home/SignatureSection";
 
 export const metadata: Metadata = {
   description:
-    "FEVYORA présente une mode modeste moderne : manteaux, capes, ensembles et jupes. Élégance, confort et confiance, avec livraison partout au Maroc.",
+    "Manteaux, capes, ensembles et jupes FEVYORA. Livraison gratuite partout au Maroc, paiement à la livraison.",
+  alternates: { canonical: "/" },
 };
 
 export default function HomePage() {
@@ -17,10 +18,11 @@ export default function HomePage() {
     <>
       <HeroSection />
       <BenefitsSection />
+      <SignatureSection />
       <CategorySection />
-      <BestSellersSection picks={bestSellerPicks} />
+      <FabricFilm />
+      <LookSection />
       <BrandStorySection />
-      <NewsletterSection />
     </>
   );
 }

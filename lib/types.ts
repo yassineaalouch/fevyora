@@ -30,19 +30,8 @@ export type Product = {
   popularity?: number;
 };
 
-export type HeroSlide = {
-  id: string;
-  eyebrow: string;
-  title: [string, string];
-  description: string;
-  cta: string;
-  href: string;
-  image: string;
-  imageAlt: string;
-};
-
 export type Benefit = {
   title: string;
   text: string;
-  icon: "gem" | "truck" | "shield" | "headset";
+  icon: "truck" | "wallet" | "phone";
 };

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { addAddress, deleteAddress, listAddresses, useAccount, type Address } from "@/lib/account";
 
-const field = "mt-1.5 h-11 w-full rounded-full border border-beige bg-white px-4 outline-none";
+const field = "mt-1.5 h-11 w-full rounded-[6px] border border-beige bg-white px-4 outline-none";
 
 export function AddressPanel() {
   const { ready, profile } = useAccount();
@@ -57,7 +57,7 @@ export function AddressPanel() {
     <div className="grid gap-5">
       <ul className="grid gap-3">
         {addresses.map((item) => (
-          <li key={item.id} className="rounded-[24px] bg-ivory p-5">
+          <li key={item.id} className="rounded-[10px] bg-ivory p-5">
             <p className="text-sm text-muted">{item.label}{item.isDefault ? " · Par défaut" : ""}</p>
             <p className="mt-1">{item.address}, {item.city}</p>
             <p className="text-sm text-muted">{item.phone}</p>
@@ -65,7 +65,7 @@ export function AddressPanel() {
           </li>
         ))}
       </ul>
-      <form onSubmit={onSubmit} className="grid gap-3 rounded-[24px] bg-ivory p-5">
+      <form onSubmit={onSubmit} className="grid gap-3 rounded-[10px] bg-ivory p-5">
         <p className="font-serif text-2xl">Nouvelle adresse</p>
         <label className="text-sm">Libellé<input name="label" placeholder="Maison" className={field} /></label>
         <label className="text-sm">Ville<input name="city" required autoComplete="address-level2" className={field} /></label>
@@ -73,7 +73,7 @@ export function AddressPanel() {
         <label className="text-sm">Téléphone<input name="phone" type="tel" required defaultValue={profile.phone} className={field} /></label>
         <label className="flex items-center gap-2 text-sm"><input name="isDefault" type="checkbox" /> Adresse par défaut</label>
         {error ? <p role="alert" className="text-sm text-burgundy">{error}</p> : null}
-        <button type="submit" disabled={pending} className="rounded-full bg-burgundy px-5 py-3 text-sm text-ivory disabled:opacity-60">
+        <button type="submit" disabled={pending} className="rounded-[6px] bg-burgundy px-5 py-3 text-sm text-ivory disabled:opacity-60">
           {pending ? "Envoi..." : "Enregistrer"}
         </button>
       </form>

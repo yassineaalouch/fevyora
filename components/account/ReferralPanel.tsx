@@ -24,13 +24,13 @@ export function ReferralPanel() {
   const link = `https://fevyora.com/compte/inscription/?parrain=${code}`;
 
   return (
-    <div className="rounded-[24px] bg-ivory p-5">
+    <div className="rounded-[10px] bg-ivory p-5">
       <p className="font-serif text-3xl">{code || "..."}</p>
       <p className="mt-2 text-sm text-muted">{count} inscription{count > 1 ? "s" : ""} avec votre code.</p>
       <p className="mt-4 break-all text-sm">{link}</p>
       <button
         type="button"
-        className="mt-4 rounded-full bg-burgundy px-5 py-3 text-sm text-ivory"
+        className="mt-4 rounded-[6px] bg-burgundy px-5 py-3 text-sm text-ivory"
         onClick={() => {
           void navigator.clipboard.writeText(link);
           setCopied(true);

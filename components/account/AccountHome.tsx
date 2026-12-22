@@ -42,7 +42,7 @@ export function AccountHome() {
   return (
     <div className="mx-auto w-full max-w-xl px-4 pt-4 pb-8 lg:py-16">
       <section className="relative">
-        <div className="h-28 rounded-[28px] bg-[linear-gradient(145deg,#6d2836_0%,#4a101c_58%,#3c0d16_100%)]" />
+        <div className="h-28 rounded-[10px] bg-[linear-gradient(145deg,#6d2836_0%,#4a101c_58%,#3c0d16_100%)]" />
         <Link href="/compte/parametres/" aria-label="Paramètres" className="absolute top-4 right-4 grid h-9 w-9 place-items-center text-ivory">
           <Settings className="h-5 w-5" strokeWidth={1.6} />
         </Link>
@@ -61,8 +61,8 @@ export function AccountHome() {
 
       {ready && !profile ? (
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <Link href="/compte/connexion/" className="rounded-full bg-burgundy px-5 py-3 text-center text-sm text-ivory">Se connecter</Link>
-          <Link href="/compte/inscription/" className="rounded-full border border-burgundy/35 px-5 py-3 text-center text-sm text-burgundy">Créer un compte</Link>
+          <Link href="/compte/connexion/" className="rounded-[6px] bg-burgundy px-5 py-3 text-center text-sm text-ivory">Se connecter</Link>
+          <Link href="/compte/inscription/" className="rounded-[6px] border border-burgundy/35 px-5 py-3 text-center text-sm text-burgundy">Créer un compte</Link>
         </div>
       ) : null}
 

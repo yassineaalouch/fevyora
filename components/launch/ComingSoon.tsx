@@ -15,10 +15,10 @@ const markMaskStyle: CSSProperties = {
 };
 
 const UNITS = [
-  { key: "days", label: "Days" },
-  { key: "hours", label: "Hours" },
+  { key: "days", label: "Jours" },
+  { key: "hours", label: "Heures" },
   { key: "minutes", label: "Minutes" },
-  { key: "seconds", label: "Seconds" },
+  { key: "seconds", label: "Secondes" },
 ] as const;
 
 function pad(value: number) {
@@ -92,13 +92,13 @@ export function ComingSoon() {
           </p>
 
           <h1 className="mt-[clamp(0.85rem,3.4vh,3rem)] font-serif text-[clamp(1.35rem,min(6.2vh,7.4vw),4.35rem)] leading-[1.12] font-medium">
-            <span className="block whitespace-nowrap">Something great is</span>
-            <span className="block whitespace-nowrap">coming soon</span>
+            <span className="block whitespace-nowrap">La boutique ouvre</span>
+            <span className="block whitespace-nowrap">très bientôt</span>
           </h1>
 
           <div
             className="mt-[clamp(0.85rem,3.4vh,3rem)] flex items-start justify-center gap-[clamp(0.25rem,1vw,0.75rem)]"
-            aria-live="polite"
+            role="timer"
             aria-atomic="true"
           >
             {UNITS.map((unit, index) => (
@@ -121,6 +121,25 @@ export function ComingSoon() {
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="mt-[clamp(0.85rem,3.4vh,2.5rem)] flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="https://www.instagram.com/fevyora_officiel/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center rounded-[6px] bg-burgundy px-6 text-sm text-ivory"
+            >
+              Suivre l&apos;ouverture sur Instagram
+            </a>
+            <a
+              href="https://wa.me/212637289306"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center rounded-[6px] border border-burgundy/60 px-5 text-sm text-burgundy"
+            >
+              WhatsApp · 06 37 28 93 06
+            </a>
           </div>
         </div>
       </div>

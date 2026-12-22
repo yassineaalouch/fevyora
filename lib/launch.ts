@@ -1,5 +1,5 @@
-/** Ouverture publique du site. Avant cette heure, seule la page d'attente s'affiche. */
-export const LAUNCH_AT = Date.parse("2026-12-23T19:20:00+01:00");
+/** Ouverture publique du site, 19:20 heure du Maroc (UTC+0 depuis le 20 septembre 2026). */
+export const LAUNCH_AT = Date.parse("2026-12-23T19:20:00Z");
 
 export function isLocalHost(hostname = "") {
   return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";

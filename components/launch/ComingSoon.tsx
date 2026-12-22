@@ -34,9 +34,10 @@ const launchLabel = (() => {
     hour: "2-digit",
     minute: "2-digit",
     hourCycle: "h23",
-    timeZone: "Africa/Casablanca",
+    // Le Maroc est à UTC+0. UTC évite un écart si la machine de build a encore l'ancien fuseau.
+    timeZone: "UTC",
   }).format(LAUNCH_AT);
-  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+  return `${formatted.charAt(0).toUpperCase()}${formatted.slice(1)}, heure du Maroc`;
 })();
 
 export function ComingSoon() {
@@ -137,7 +138,7 @@ export function ComingSoon() {
             ))}
           </div>
 
-          <p className="mt-[clamp(0.85rem,3.4vh,2.5rem)] max-w-[22rem] font-serif text-[clamp(1.05rem,3.1vh,1.65rem)] leading-snug">
+          <p className="mt-[clamp(0.85rem,3.4vh,2.5rem)] max-w-[24rem] px-2 font-serif text-[clamp(1.05rem,3.1vh,1.65rem)] leading-snug">
             {launchLabel}
           </p>
         </div>

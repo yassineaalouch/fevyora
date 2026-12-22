@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ChevronLeft } from "lucide-react";
-import { FillImage } from "@/components/catalog/FillImage";
+import { ProductGallery } from "@/components/catalog/ProductGallery";
 import { ProductPurchase } from "@/components/catalog/ProductPurchase";
 import { Container } from "@/components/ui/Container";
 import { loadCatalog } from "@/lib/live";
@@ -48,9 +48,7 @@ export function PieceView() {
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           Retour
         </Link>
-        <div className="relative aspect-[3/4] overflow-hidden rounded-[28px] bg-beige">
-          <FillImage src={product.image} alt={product.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" />
-        </div>
+        <ProductGallery images={product.gallery ?? [product.image]} alt={product.imageAlt} />
       </div>
       <ProductPurchase product={product} />
     </Container>

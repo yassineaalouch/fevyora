@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Heart } from "lucide-react";
+import { ColorSwatches, useVariantSelection } from "@/components/catalog/ColorSwatches";
 import { FillImage } from "@/components/catalog/FillImage";
 import { formatPrice } from "@/lib/format";
+import type { ProductGroup } from "@/lib/families";
 import { productHref } from "@/lib/live";
 import { addToCart, toggleWishlist, useWishlist } from "@/lib/shop";
-import type { Product } from "@/lib/types";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ group, preferredSlug }: { group: ProductGroup; preferredSlug?: string }) {
+  const { product, setSlug } = useVariantSelection(group, preferredSlug);
   const wishlist = useWishlist();
   const wished = wishlist.includes(product.slug);
   const [notice, setNotice] = useState("");
@@ -19,12 +21,13 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="relative aspect-[3/4] overflow-hidden rounded-[22px] bg-beige">
         <Link href={productHref(product.slug)} className="absolute inset-0">
           <FillImage
+            key={product.slug}
             src={product.image}
             alt={product.imageAlt}
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 45vw, 100vw"
             className="transition duration-700 ease-out group-hover:scale-[1.04]"
           />
-          <span className="sr-only">{product.name}</span>
+          <span className="sr-only">{group.name}</span>
         </Link>
         <button
           type="button"
@@ -40,9 +43,15 @@ export function ProductCard({ product }: { product: Product }) {
         <div>
           <h3 className="font-serif text-2xl leading-tight text-ink">
             <Link href={productHref(product.slug)} className="hover:text-burgundy">
-              {product.name}
+              {group.name}
             </Link>
           </h3>
+          <ColorSwatches
+            variants={group.variants}
+            selected={product.slug}
+            onSelect={setSlug}
+            className="mt-2"
+          />
           <p className="mt-1 text-sm text-muted">{product.detail}</p>
         </div>
         <p className="shrink-0 text-sm text-ink">{formatPrice(product.price)}</p>

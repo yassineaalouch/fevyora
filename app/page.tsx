@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { BenefitsSection } from "@/components/home/BenefitsSection";
+import { BestSellersSection } from "@/components/home/BestSellersSection";
 import { BrandStorySection } from "@/components/home/BrandStorySection";
-import { CollectionsSection } from "@/components/home/CollectionsSection";
+import { CategorySection } from "@/components/home/CategorySection";
 import { HeroSection } from "@/components/home/HeroSection";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
-import { Footer } from "@/components/layout/Footer";
+import { bestSellerPicks } from "@/lib/home";
 
 export const metadata: Metadata = {
   description:
-    "FEVYORA présente une mode modeste moderne : abayas, robes, ensembles, jupes et manteaux. Élégance, confort et confiance, avec livraison partout au Maroc.",
+    "FEVYORA présente une mode modeste moderne : manteaux, capes, ensembles et jupes. Élégance, confort et confiance, avec livraison partout au Maroc.",
 };
 
 export default function HomePage() {
@@ -16,10 +17,10 @@ export default function HomePage() {
     <>
       <HeroSection />
       <BenefitsSection />
-      <CollectionsSection />
+      <CategorySection />
+      <BestSellersSection picks={bestSellerPicks} />
       <BrandStorySection />
       <NewsletterSection />
-      <Footer className="bg-burgundy -mb-[calc(4.25rem+env(safe-area-inset-bottom))] pb-[calc(4.25rem+env(safe-area-inset-bottom))] text-ivory lg:mb-0 lg:hidden lg:pb-0" />
     </>
   );
 }

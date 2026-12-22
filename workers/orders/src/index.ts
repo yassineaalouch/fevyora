@@ -1,7 +1,17 @@
+import { sendBrowserEvent, sendPurchaseEvent } from "./meta";
+import { catalog } from "./prices";
+
 interface Env {
   SUPABASE_URL: string;
   SUPABASE_SERVICE_ROLE_KEY: string;
+  META_PIXEL_ID?: string;
+  META_CAPI_TOKEN?: string;
+  META_TEST_EVENT_CODE?: string;
 }
+
+type WorkerContext = {
+  waitUntil(promise: Promise<unknown>): void;
+};
 
 type ItemRequest = {
   slug?: unknown;
@@ -31,15 +41,6 @@ type AuthUser = {
   id: string;
   email: string;
   user_metadata: Meta;
-};
-
-const catalog: Record<string, { name: string; price: number }> = {
-  "ensemble-elegant": { name: "Ensemble Élégant", price: 499 },
-  "robe-a-volants": { name: "Robe à Volants", price: 599 },
-  "ensemble-chic": { name: "Ensemble Chic", price: 549 },
-  "jupe-longue-premium": { name: "Jupe Longue Premium", price: 399 },
-  "veste-courte": { name: "Veste Courte", price: 449 },
-  "robe-longue-elegante": { name: "Robe Longue Élégante", price: 479 },
 };
 
 const corsHeaders = {
@@ -186,7 +187,7 @@ function sessionPayload(payload: {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: WorkerContext): Promise<Response> {
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
@@ -197,7 +198,8 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/$/, "") || "/";
 
-    if (request.method === "POST" && path === "/orders") return placeOrder(request, env);
+    if (request.method === "POST" && path === "/orders") return placeOrder(request, env, ctx);
+    if (request.method === "POST" && path === "/meta") return trackMeta(request, env, ctx);
     if (request.method === "GET" && path === "/products") return listPublicProducts(env);
     if (request.method === "POST" && path === "/coupons/quote") return quoteCouponRoute(request, env);
     if (request.method === "POST" && path === "/track") return trackVisit(request, env);
@@ -448,7 +450,14 @@ async function referral(request: Request, env: Env) {
   return json({ code, count });
 }
 
-async function placeOrder(request: Request, env: Env) {
+async function trackMeta(request: Request, env: Env, ctx: WorkerContext) {
+  const body = await readBody(request);
+  if (!body) return json({ ok: false }, 400);
+  ctx.waitUntil(sendBrowserEvent(request, env, body).catch(() => undefined));
+  return json({ ok: true });
+}
+
+async function placeOrder(request: Request, env: Env, ctx: WorkerContext) {
   const body = await readBody(request);
   if (!body) return json({ error: "Commande illisible." }, 400);
 
@@ -517,7 +526,24 @@ async function placeOrder(request: Request, env: Env) {
   }
 
   const created = (await response.json()) as { id: string }[];
-  return json({ id: created[0]?.id ?? null, total, discount: quoted.discount }, 201);
+  const orderId = created[0]?.id ?? null;
+  const eventId = text(body.eventId, 80) || orderId || crypto.randomUUID();
+  ctx.waitUntil(
+    sendPurchaseEvent(request, env, {
+      eventId,
+      eventSourceUrl: text(body.eventSourceUrl, 300) || "https://fevyora.com/panier/",
+      customerName,
+      phone,
+      city,
+      email: user?.email,
+      externalId: user?.id,
+      fbp: text(body.fbp, 200),
+      fbc: text(body.fbc, 200),
+      value: total,
+      items: items.map((item) => ({ slug: item.slug, quantity: item.quantity })),
+    }).catch(() => undefined),
+  );
+  return json({ id: orderId, total, discount: quoted.discount }, 201);
 }
 
 type Priced = { name: string; price: number };

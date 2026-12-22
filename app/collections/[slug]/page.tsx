@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
+import { MetaViewCategory } from "@/components/track/MetaViewCategory";
 import { Container } from "@/components/ui/Container";
 import { collections, getCollection, getProductsByCollection } from "@/lib/data";
 
@@ -36,6 +37,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
 
   return (
     <>
+      <MetaViewCategory name={collection.name} slugs={pieces.map((piece) => piece.slug)} />
       <section className="border-b border-ink/10">
         <Container className="grid items-center gap-8 py-12 lg:grid-cols-2 lg:py-16">
           <div>
@@ -59,7 +61,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
       </section>
       <Container className="py-14 lg:py-16">
         <h2 className="mb-8 font-serif text-3xl text-ink">Pièce signature</h2>
-        <ProductGrid products={pieces} />
+        <ProductGrid products={pieces} empty="Aucune pièce dans cette collection pour le moment." />
         <h2 className="mt-16 mb-6 font-serif text-3xl text-ink">Autres collections</h2>
         <ul className="grid gap-3 sm:grid-cols-3">
           {others.map((item) => (

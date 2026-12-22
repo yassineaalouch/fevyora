@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { accessToken, getSession, listAddresses } from "@/lib/account";
 import { apiBase } from "@/lib/api";
+import { metaAddPaymentInfo, metaBrowserIds, metaPurchase, newMetaEventId } from "@/lib/meta";
 type Line = {
   slug: string;
   quantity: number;
@@ -12,10 +13,12 @@ export function OrderForm({
   lines,
   coupon,
   onSuccess,
+  value,
 }: {
   lines: Line[];
   coupon?: string;
   onSuccess: () => void;
+  value: number;
 }) {
   const formRef = useRef<HTMLFormElement>(null);
   const [pending, setPending] = useState(false);
@@ -50,6 +53,9 @@ export function OrderForm({
     }
 
     const form = new FormData(event.currentTarget);
+    const eventId = newMetaEventId();
+    const browserIds = metaBrowserIds();
+    metaAddPaymentInfo(value);
     setPending(true);
     try {
       const token = await accessToken();
@@ -67,13 +73,22 @@ export function OrderForm({
           note: form.get("note"),
           coupon,
           items: lines,
+          eventId,
+          eventSourceUrl: window.location.href,
+          fbp: browserIds.fbp,
+          fbc: browserIds.fbc,
         }),
       });
-      const payload = (await response.json()) as { error?: string };
+      const payload = (await response.json()) as { error?: string; total?: number };
       if (!response.ok) {
         setError(payload.error || "La commande n'a pas pu être envoyée.");
         return;
       }
+      metaPurchase({
+        eventId,
+        value: typeof payload.total === "number" ? payload.total : value,
+        items: lines,
+      });
       onSuccess();
     } catch {
       setError("La connexion au service de commande a échoué.");

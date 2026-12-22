@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { ChevronDown, Heart, RotateCcw, ShoppingBag, SlidersHorizontal, Star } from "lucide-react";
 import { formatPrice } from "@/lib/format";
+import { ColorSwatches, useVariantSelection } from "@/components/catalog/ColorSwatches";
 import { FillImage } from "@/components/catalog/FillImage";
 import { catalogColors, catalogSizes, collections, images } from "@/lib/data";
+import { groupProducts, type ProductGroup } from "@/lib/families";
 import { productHref, useLiveProducts } from "@/lib/live";
 import { addToCart, toggleWishlist, useWishlist } from "@/lib/shop";
 import type { Product } from "@/lib/types";
@@ -42,20 +44,29 @@ export function BoutiqueCatalog() {
 
   const catalog = useLiveProducts();
   const filtered = useMemo(() => {
-    const list = catalog.filter((product) => {
+    const matches = (product: Product) => {
       if (category && product.collection !== category) return false;
       if (sizes.length > 0 && !sizes.some((size) => product.sizes?.includes(size))) return false;
       if (colors.length > 0 && !colors.some((color) => product.colors?.includes(color))) return false;
       if (product.price < minPrice || product.price > maxPrice) return false;
       return true;
-    });
+    };
 
-    return [...list].sort((a, b) => {
-      if (sort === "price-asc") return a.price - b.price;
-      if (sort === "price-desc") return b.price - a.price;
-      if (sort === "new") return (b.badge === "Nouveau" ? 1 : 0) - (a.badge === "Nouveau" ? 1 : 0);
-      return (b.popularity ?? 0) - (a.popularity ?? 0);
-    });
+    const lead = (group: ProductGroup) => group.variants.find(matches) ?? group.variants[0];
+
+    return groupProducts(catalog)
+      .filter((group) => group.variants.some(matches))
+      .sort((a, b) => {
+        const left = lead(a);
+        const right = lead(b);
+        if (sort === "price-asc") return left.price - right.price;
+        if (sort === "price-desc") return right.price - left.price;
+        if (sort === "new") return (right.badge === "Nouveau" ? 1 : 0) - (left.badge === "Nouveau" ? 1 : 0);
+        const popularity = (group: ProductGroup) =>
+          Math.max(...group.variants.map((item) => item.popularity ?? 0));
+        return popularity(b) - popularity(a);
+      })
+      .map((group) => ({ group, preferredSlug: lead(group).slug }));
   }, [catalog, category, sizes, colors, minPrice, maxPrice, sort]);
 
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
@@ -266,9 +277,9 @@ export function BoutiqueCatalog() {
           </p>
         ) : (
           <ul className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {visible.map((product) => (
-              <li key={product.slug}>
-                <BoutiqueCard product={product} wished={wishlist.includes(product.slug)} />
+            {visible.map(({ group, preferredSlug }) => (
+              <li key={group.id}>
+                <BoutiqueCard group={group} preferredSlug={preferredSlug} wished={wishlist} />
               </li>
             ))}
           </ul>
@@ -320,15 +331,25 @@ function FilterGroup({
   );
 }
 
-function BoutiqueCard({ product, wished }: { product: Product; wished: boolean }) {
+function BoutiqueCard({
+  group,
+  preferredSlug,
+  wished,
+}: {
+  group: ProductGroup;
+  preferredSlug: string;
+  wished: string[];
+}) {
+  const { product, setSlug } = useVariantSelection(group, preferredSlug);
+  const saved = wished.includes(product.slug);
   const [notice, setNotice] = useState("");
 
   return (
     <article className="overflow-hidden rounded-[22px] border border-beige/80 bg-ivory shadow-[0_10px_30px_rgba(43,23,21,0.04)]">
       <div className="relative aspect-[3/4] bg-cream">
         <Link href={productHref(product.slug)} className="absolute inset-0">
-          <FillImage src={product.image} alt={product.imageAlt} sizes="(min-width: 1280px) 22vw, (min-width: 640px) 40vw, 100vw" />
-          <span className="sr-only">{product.name}</span>
+          <FillImage key={product.slug} src={product.image} alt={product.imageAlt} sizes="(min-width: 1280px) 22vw, (min-width: 640px) 40vw, 100vw" />
+          <span className="sr-only">{group.name}</span>
         </Link>
         {product.badge ? (
           <span
@@ -339,16 +360,22 @@ function BoutiqueCard({ product, wished }: { product: Product; wished: boolean }
         ) : null}
         <button
           type="button"
-          aria-pressed={wished}
-          aria-label={wished ? `Retirer ${product.name} des favoris` : `Ajouter ${product.name} aux favoris`}
+          aria-pressed={saved}
+          aria-label={saved ? `Retirer ${group.name} des favoris` : `Ajouter ${group.name} aux favoris`}
           onClick={() => toggleWishlist(product.slug)}
           className="absolute top-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-ivory/90 text-ink"
         >
-          <Heart className="h-4 w-4" fill={wished ? "currentColor" : "none"} />
+          <Heart className="h-4 w-4" fill={saved ? "currentColor" : "none"} />
         </button>
       </div>
       <div className="p-4">
-        <h2 className="font-medium text-ink">{product.name}</h2>
+        <h2 className="font-medium text-ink">{group.name}</h2>
+        <ColorSwatches
+          variants={group.variants}
+          selected={product.slug}
+          onSelect={setSlug}
+          className="mt-2"
+        />
         <p className="mt-1 flex items-baseline gap-2">
           <span className="text-sm font-semibold">{formatPrice(product.price)}</span>
           {product.compareAt ? (

@@ -3,7 +3,9 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ProductGrid } from "@/components/catalog/ProductGrid";
+import { groupProducts } from "@/lib/families";
 import { useLiveProducts } from "@/lib/live";
+import { metaSearch } from "@/lib/meta";
 
 export function SearchExperience() {
   const params = useSearchParams();
@@ -13,12 +15,18 @@ export function SearchExperience() {
   const catalog = useLiveProducts();
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return catalog;
-    return catalog.filter((product) => `${product.name} ${product.detail} ${product.collection}`.toLowerCase().includes(needle));
+    const list = needle
+      ? catalog.filter((product) => `${product.name} ${product.detail} ${product.collection}`.toLowerCase().includes(needle))
+      : catalog;
+    return groupProducts(list);
   }, [catalog, query]);
 
   useEffect(() => {
     setValue(query);
+  }, [query]);
+
+  useEffect(() => {
+    if (query.trim()) metaSearch(query);
   }, [query]);
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -52,7 +60,7 @@ export function SearchExperience() {
           ? `${results.length} résultat${results.length > 1 ? "s" : ""} pour « ${query} »`
           : "Toutes les pièces de la saison"}
       </p>
-      <ProductGrid products={results} />
+      <ProductGrid products={results.flatMap((group) => group.variants)} />
     </div>
   );
 }

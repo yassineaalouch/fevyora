@@ -1,4 +1,5 @@
 import type { Benefit, Collection, HeroSlide, NavLink, Product } from "@/lib/types";
+import { catalogProducts } from "@/lib/catalog";
 
 function pageImage(filename: string) {
   return `/images/${encodeURIComponent("pages images")}/${encodeURIComponent(filename)}`;
@@ -25,20 +26,35 @@ export const images = {
 
 export const heroSlides: HeroSlide[] = [
   {
-    id: "style",
-    eyebrow: "FEVYORA",
-    title: ["Modern Modest", "Style"],
-    script: "for you",
-    description:
-      "Élégance, confort et confiance...\nDécouvrez notre nouvelle collection.",
+    id: "burgundy",
+    eyebrow: "New collection",
+    title: ["Modern", "Modest Style"],
+    description: "Élégance intemporelle,\npour une femme d'aujourd'hui.",
     cta: "Découvrir la collection",
     href: "/collections",
-    image: images.hero,
-    mobileImage: images.hero,
+    image: "/images/home/hero-burgundy.jpg",
     imageAlt:
-      "Trois silhouettes modestes, bordeaux, ivoire et olive, dans une galerie d'arches",
-    position: "center center",
-    mobilePosition: "right center",
+      "Femme en robe longue bordeaux et hijab assorti, sac crème, dans une galerie d'arches",
+  },
+  {
+    id: "ivoire",
+    eyebrow: "Les ensembles",
+    title: ["Lumière", "Ivoire"],
+    description: "Des silhouettes fluides,\npensées pour le quotidien.",
+    cta: "Voir les ensembles",
+    href: "/collections/ensembles",
+    image: "/images/home/hero-ivoire.jpg",
+    imageAlt: "Femme en robe longue ivoire et hijab assorti, dans une galerie d'arches",
+  },
+  {
+    id: "olive",
+    eyebrow: "Cette saison",
+    title: ["Coupes", "Enveloppantes"],
+    description: "Manteaux, capes et trenches,\nlivrés partout au Maroc.",
+    cta: "Découvrir les manteaux",
+    href: "/collections/vestes-manteaux",
+    image: "/images/home/hero-olive.jpg",
+    imageAlt: "Femme en robe longue olive et hijab assorti, dans une colonnade de pierre",
   },
 ];
 
@@ -49,8 +65,8 @@ export const benefits: Benefit[] = [
     icon: "gem",
   },
   {
-    title: "Livraison Rapide",
-    text: "Partout au Maroc",
+    title: "Livraison partout au Maroc",
+    text: "Expédition vers toutes les villes",
     icon: "truck",
   },
   {
@@ -59,7 +75,7 @@ export const benefits: Benefit[] = [
     icon: "shield",
   },
   {
-    title: "Service Client",
+    title: "Service client dédié",
     text: "Toujours à votre écoute",
     icon: "headset",
   },
@@ -111,106 +127,17 @@ export const catalogColors = [
   { id: "olive", label: "Olive", hex: "#6d7344" },
   { id: "chocolat", label: "Chocolat", hex: "#6b4632" },
   { id: "sauge", label: "Sauge", hex: "#8ea396" },
+  { id: "bleu", label: "Bleu", hex: "#2c3e5a" },
+  { id: "rose", label: "Rose", hex: "#d7a7a8" },
+  { id: "gris", label: "Gris", hex: "#8d8a86" },
+  { id: "taupe", label: "Taupe", hex: "#a89880" },
+  { id: "jaune", label: "Jaune", hex: "#c6a15b" },
+  { id: "lavande", label: "Lavande", hex: "#a3a8be" },
 ] as const;
 
 export const catalogSizes = ["XS", "S", "M", "L", "XL", "XXL"] as const;
 
-export const products: Product[] = [
-  {
-    slug: "ensemble-elegant",
-    name: "Ensemble Élégant",
-    price: 499,
-    compareAt: 699,
-    badge: "Nouveau",
-    rating: 5,
-    reviews: 104,
-    popularity: 100,
-    collection: "ensembles",
-    image: images.ensembles,
-    imageAlt: "Veste ivoire à col festonné et jupe longue chocolat",
-    detail: "Veste courte · jupe ample",
-    sizes: ["S", "M", "L"],
-    colors: ["ivoire", "chocolat"],
-  },
-  {
-    slug: "robe-a-volants",
-    name: "Robe à Volants",
-    price: 599,
-    compareAt: 799,
-    badge: "Best Seller",
-    rating: 5,
-    reviews: 98,
-    popularity: 99,
-    collection: "abayas-robes",
-    image: images.productRuffle,
-    imageAlt: "Blouse bordeaux à volants et longue jupe noire",
-    detail: "Volants · jupe longue",
-    sizes: ["XS", "S", "M", "L"],
-    colors: ["bordeaux", "noir"],
-  },
-  {
-    slug: "ensemble-chic",
-    name: "Ensemble Chic",
-    price: 549,
-    compareAt: 749,
-    rating: 5,
-    reviews: 76,
-    popularity: 98,
-    collection: "jupes-tops",
-    image: images.jupes,
-    imageAlt: "Top olive et jupe longue ivoire avec ceinture perlée",
-    detail: "Top olive · jupe ivoire",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["olive", "ivoire"],
-  },
-  {
-    slug: "jupe-longue-premium",
-    name: "Jupe Longue Premium",
-    price: 399,
-    compareAt: 499,
-    badge: "-20%",
-    rating: 5,
-    reviews: 62,
-    popularity: 97,
-    collection: "jupes-tops",
-    image: images.productSage,
-    imageAlt: "Veste noire croisée et jupe longue sauge",
-    detail: "Jupe ample · veste croisée",
-    sizes: ["M", "L", "XL", "XXL"],
-    colors: ["noir", "sauge"],
-  },
-  {
-    slug: "veste-courte",
-    name: "Veste Courte",
-    price: 449,
-    compareAt: 599,
-    rating: 5,
-    reviews: 71,
-    popularity: 96,
-    collection: "ensembles",
-    image: images.ensembles,
-    imageAlt: "Veste courte ivoire à poches festonnées",
-    detail: "Col festonné · boutons nacrés",
-    sizes: ["XS", "S", "M"],
-    colors: ["ivoire", "chocolat"],
-  },
-  {
-    slug: "robe-longue-elegante",
-    name: "Robe Longue Élégante",
-    price: 479,
-    compareAt: 599,
-    badge: "-15%",
-    rating: 5,
-    reviews: 89,
-    popularity: 95,
-    collection: "vestes-manteaux",
-    image: images.productCoat,
-    imageAlt: "Long manteau bordeaux sur une robe noire",
-    detail: "Manteau long · robe noire",
-    sizes: ["S", "M", "L", "XL"],
-    colors: ["bordeaux", "noir"],
-  },
-];
+export const products: Product[] = catalogProducts;
 
 export const boutiqueLinks: NavLink[] = [
   { href: "/boutique", label: "Nouveautés" },
@@ -236,19 +163,10 @@ export const mainNav: NavLink[] = [
   { href: "/contact", label: "Contact" },
 ];
 
-export const footerLinks: NavLink[] = [
-  { href: "/", label: "Accueil" },
-  { href: "/boutique", label: "Boutique" },
-  { href: "/collections", label: "Collections" },
-  { href: "/a-propos", label: "À propos" },
-  { href: "/contact", label: "Contact" },
-];
-
 export const socialLinks = [
-  { name: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
-  { name: "TikTok", href: "https://www.tiktok.com/", icon: "tiktok" },
-  { name: "YouTube", href: "https://www.youtube.com/", icon: "youtube" },
-  { name: "Pinterest", href: "https://www.pinterest.com/", icon: "pinterest" },
+  { name: "Facebook", href: "https://www.facebook.com/fevyora/", icon: "facebook" },
+  { name: "Instagram", href: "https://www.instagram.com/fevyora_officiel/", icon: "instagram" },
+  { name: "TikTok", href: "https://www.tiktok.com/@fevyora", icon: "tiktok" },
 ] as const;
 
 export function getCollection(slug: string) {

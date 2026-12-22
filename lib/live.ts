@@ -19,6 +19,10 @@ type Row = {
 
 const staticSlugs = new Set(products.map((product) => product.slug));
 
+function usableImage(value?: string) {
+  return typeof value === "string" && value.trim().length > 0 ? value.trim() : "";
+}
+
 export function productHref(slug: string) {
   return staticSlugs.has(slug) ? `/produit/${slug}/` : `/piece/?slug=${encodeURIComponent(slug)}`;
 }
@@ -38,17 +42,20 @@ export function mergeProducts(rows: Row[]): Product[] {
       compareAt: typeof row.compare_at === "number" ? row.compare_at : product.compareAt,
       detail: row.detail || product.detail,
       sizes: row.sizes?.length ? row.sizes : product.sizes,
+      image: usableImage(row.image) || product.image,
     }];
   });
   for (const row of active) {
     if (!row.slug || staticSlugs.has(row.slug)) continue;
+    const image = usableImage(row.image);
+    if (!image) continue;
     merged.push({
       slug: row.slug,
       name: row.name || "Pièce",
       price: typeof row.price === "number" ? row.price : 0,
       compareAt: typeof row.compare_at === "number" ? row.compare_at : undefined,
       collection: row.collection || "ensembles",
-      image: row.image || "",
+      image,
       imageAlt: row.name || "Pièce FEVYORA",
       detail: row.detail || "",
       sizes: row.sizes ?? [],

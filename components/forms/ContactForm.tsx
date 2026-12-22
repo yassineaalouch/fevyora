@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { metaTrack } from "@/lib/meta";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -31,6 +32,7 @@ export function ContactForm() {
     }
 
     setError("");
+    metaTrack("Contact", {}, { email: email.trim(), firstName: name.trim() });
     setSuccess("Merci. Votre message a bien été préparé. Notre équipe vous répondra avec soin.");
     setName("");
     setEmail("");

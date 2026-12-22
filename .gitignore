@@ -1,48 +1,31 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+node_modules
+*.py
+*.ps1
 
-# dependencies
-/node_modules
-/package-lock.json
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# cloudflare / opennext
-.open-next
-.wrangler
-.dev.vars
-cloudflare-env.d.ts
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
+# Secrets
 .env*
+.dev.vars
+.wrangler
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
+# Build
+.next/
+out/
+tsconfig.tsbuildinfo
 next-env.d.ts
+
+# Fichiers hors site
+print/
+.tmp-catalog/
+.tmp-*
+
+# Sources de génération d'images et de vidéos. Le site ne les sert pas.
+public/images/les poses/
+public/images/modele_roua/
+public/images/products/*.webp
+public/images/products/*.png
+public/images/products/*.jpg
+public/images/products/*.jpeg
+*.mp4
+*.mov
+*.webm
+*.avi

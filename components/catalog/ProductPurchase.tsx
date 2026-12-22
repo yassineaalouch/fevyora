@@ -1,16 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import { Heart, ShoppingBag, Star } from "lucide-react";
 import { catalogColors } from "@/lib/data";
+import { siblingsOf, swatchFor } from "@/lib/families";
 import { formatPrice } from "@/lib/format";
+import { productHref, useLiveProducts } from "@/lib/live";
 import { addToCart, toggleWishlist, useWishlist } from "@/lib/shop";
+import { metaViewContent } from "@/lib/meta";
 import { trackProduct } from "@/lib/track";
 import type { Product } from "@/lib/types";
 
 export function ProductPurchase({ product }: { product: Product }) {
   const wishlist = useWishlist();
   const wished = wishlist.includes(product.slug);
+  const catalog = useLiveProducts();
+  const siblings = useMemo(() => siblingsOf(product, catalog), [product, catalog]);
   const colors = catalogColors.filter((color) => product.colors?.includes(color.id));
   const sizes = product.sizes?.length ? product.sizes : ["S", "M", "L", "XL"];
   const [color, setColor] = useState(colors[0]?.id ?? "");
@@ -19,7 +25,8 @@ export function ProductPurchase({ product }: { product: Product }) {
 
   useEffect(() => {
     trackProduct(product.slug, window.location.pathname);
-  }, [product.slug]);
+    metaViewContent(product);
+  }, [product]);
   const discount =
     product.compareAt && product.compareAt > product.price
       ? Math.round((1 - product.price / product.compareAt) * 100)
@@ -46,7 +53,28 @@ export function ProductPurchase({ product }: { product: Product }) {
       </p>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{product.detail}</p>
 
-      {colors.length > 0 ? (
+      {siblings.length > 1 ? (
+        <fieldset className="mt-6">
+          <legend className="text-sm text-ink">Couleur</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {siblings.map((item) => {
+              const swatch = swatchFor(item);
+              const active = item.slug === product.slug;
+              return (
+                <Link
+                  key={item.slug}
+                  href={productHref(item.slug)}
+                  aria-label={swatch.label}
+                  aria-current={active ? "true" : undefined}
+                  title={swatch.label}
+                  className={`inline-block h-7 w-7 rounded-full border-2 ${active ? "border-burgundy" : "border-ink/15"}`}
+                  style={{ backgroundColor: swatch.hex }}
+                />
+              );
+            })}
+          </div>
+        </fieldset>
+      ) : colors.length > 0 ? (
         <fieldset className="mt-6">
           <legend className="text-sm text-ink">Couleur</legend>
           <div className="mt-2 flex gap-2">

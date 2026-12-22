@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Heart, ShoppingBag } from "lucide-react";
+import { ColorSwatches, useVariantSelection } from "@/components/catalog/ColorSwatches";
 import { FillImage } from "@/components/catalog/FillImage";
 import { formatPrice } from "@/lib/format";
+import { groupProducts, type ProductGroup } from "@/lib/families";
 import { productHref, useLiveProducts } from "@/lib/live";
 import { addToCart, toggleWishlist, useWishlist } from "@/lib/shop";
-import type { Product } from "@/lib/types";
 
 const filters = [
   { id: "toutes", label: "Toutes" },
@@ -24,10 +25,10 @@ export function MobileCatalog() {
 
   useEffect(() => setReady(true), []);
   const catalog = useLiveProducts();
-  const visible = useMemo(
-    () => (filter === "toutes" ? catalog : catalog.filter((product) => product.collection === filter)),
-    [catalog, filter],
-  );
+  const visible = useMemo(() => {
+    const list = filter === "toutes" ? catalog : catalog.filter((product) => product.collection === filter);
+    return groupProducts(list);
+  }, [catalog, filter]);
 
   return (
     <div className="px-4 pt-3 pb-6">
@@ -48,9 +49,9 @@ export function MobileCatalog() {
         })}
       </div>
       <ul className="grid grid-cols-2 gap-x-3 gap-y-5">
-        {visible.map((product) => (
-          <li key={product.slug}>
-            <MobileProductTile product={product} wished={ready && wishlist.includes(product.slug)} />
+        {visible.map((group) => (
+          <li key={group.id}>
+            <MobileProductTile group={group} ready={ready} wishlist={wishlist} />
           </li>
         ))}
       </ul>
@@ -58,39 +59,57 @@ export function MobileCatalog() {
   );
 }
 
-function MobileProductTile({ product, wished }: { product: Product; wished: boolean }) {
+function MobileProductTile({
+  group,
+  ready,
+  wishlist,
+}: {
+  group: ProductGroup;
+  ready: boolean;
+  wishlist: string[];
+}) {
+  const { product, setSlug } = useVariantSelection(group);
+  const wished = ready && wishlist.includes(product.slug);
+
   return (
     <article>
       <div className="relative aspect-[3/4] overflow-hidden rounded-[22px] bg-beige">
         <Link href={productHref(product.slug)} className="absolute inset-0">
-          <FillImage src={product.image} alt={product.imageAlt} sizes="50vw" />
-          <span className="sr-only">{product.name}</span>
+          <FillImage key={product.slug} src={product.image} alt={product.imageAlt} sizes="50vw" />
+          <span className="sr-only">{group.name}</span>
         </Link>
         <button
           type="button"
           aria-pressed={wished}
-          aria-label={wished ? `Retirer ${product.name} des favoris` : `Ajouter ${product.name} aux favoris`}
+          aria-label={wished ? `Retirer ${group.name} des favoris` : `Ajouter ${group.name} aux favoris`}
           onClick={() => toggleWishlist(product.slug)}
           className="absolute top-2.5 right-2.5 grid h-8 w-8 place-items-center rounded-full bg-ivory/90 text-ink"
         >
           <Heart className="h-3.5 w-3.5" fill={wished ? "currentColor" : "none"} strokeWidth={1.7} />
         </button>
       </div>
-      <div className="mt-2 flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <h2 className="truncate text-sm text-ink">
-            <Link href={productHref(product.slug)}>{product.name}</Link>
+      <div className="mt-2">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="min-w-0 truncate text-sm text-ink">
+            <Link href={productHref(product.slug)}>{group.name}</Link>
           </h2>
-          <p className="text-sm text-ink">{formatPrice(product.price)}</p>
+          <button
+            type="button"
+            aria-label={`Ajouter ${group.name} au panier`}
+            onClick={() => addToCart(product.slug)}
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-burgundy text-ivory"
+          >
+            <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.7} />
+          </button>
         </div>
-        <button
-          type="button"
-          aria-label={`Ajouter ${product.name} au panier`}
-          onClick={() => addToCart(product.slug)}
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-burgundy text-ivory"
-        >
-          <ShoppingBag className="h-3.5 w-3.5" strokeWidth={1.7} />
-        </button>
+        <ColorSwatches
+          variants={group.variants}
+          selected={product.slug}
+          onSelect={setSlug}
+          size="sm"
+          className="mt-1"
+        />
+        <p className="text-sm text-ink">{formatPrice(product.price)}</p>
       </div>
     </article>
   );

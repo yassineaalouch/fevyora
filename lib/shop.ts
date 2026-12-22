@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { syncFavorite } from "@/lib/account";
+import { metaAddToCart, metaAddToWishlist } from "@/lib/meta";
 import { trackCart } from "@/lib/track";
 
 export type CartLine = {
@@ -103,6 +104,7 @@ export function addToCart(slug: string) {
     : [...cartSnapshot, { slug, quantity: 1 }];
   persist();
   trackCart("add_cart", slug);
+  void metaAddToCart(slug);
 }
 
 export function setQuantity(slug: string, quantity: number) {
@@ -115,8 +117,10 @@ export function setQuantity(slug: string, quantity: number) {
           line.slug === slug ? { ...line, quantity } : line,
         );
   persist();
-  if (quantity > current) trackCart("add_cart", slug);
-  else if (quantity < current) trackCart("remove_cart", slug);
+  if (quantity > current) {
+    trackCart("add_cart", slug);
+    void metaAddToCart(slug, quantity - current);
+  } else if (quantity < current) trackCart("remove_cart", slug);
 }
 
 export function removeFromCart(slug: string) {
@@ -143,7 +147,9 @@ export function toggleWishlist(slug: string) {
     ? wishSnapshot.filter((item) => item !== slug)
     : [...wishSnapshot, slug];
   persist();
-  void syncFavorite(slug, wishSnapshot.includes(slug));
+  const wished = wishSnapshot.includes(slug);
+  void syncFavorite(slug, wished);
+  if (wished) void metaAddToWishlist(slug);
 }
 
 export function useCart() {

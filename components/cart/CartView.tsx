@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { OrderForm } from "@/components/cart/OrderForm";
 import { FillImage } from "@/components/catalog/FillImage";
 import { apiBase } from "@/lib/api";
 import { formatPrice } from "@/lib/format";
 import { productHref, useLiveProducts } from "@/lib/live";
+import { metaInitiateCheckout } from "@/lib/meta";
 import { clearCart, removeFromCart, setQuantity, useCart } from "@/lib/shop";
 
 export function CartView() {
@@ -25,6 +26,11 @@ export function CartView() {
     .filter((line): line is NonNullable<typeof line> => line !== null);
 
   const total = lines.reduce((sum, line) => sum + line.product.price * line.quantity, 0);
+
+  useEffect(() => {
+    if (lines.length === 0) return;
+    metaInitiateCheckout(lines.map((line) => ({ slug: line.slug, quantity: line.quantity, price: line.product.price })));
+  }, [lines.length]);
 
   if (lines.length === 0) {
     return (
@@ -167,6 +173,7 @@ export function CartView() {
         <OrderForm
           lines={lines.map((line) => ({ slug: line.slug, quantity: line.quantity }))}
           coupon={coupon}
+          value={Math.max(0, total - discount)}
           onSuccess={() => {
             clearCart({ track: false });
             setPlaced(true);

@@ -19,6 +19,7 @@ export type Product = {
   compareAt?: number;
   collection: string;
   image: string;
+  gallery?: string[];
   imageAlt: string;
   detail: string;
   badge?: string;
@@ -33,15 +34,11 @@ export type HeroSlide = {
   id: string;
   eyebrow: string;
   title: [string, string];
-  script: string;
   description: string;
   cta: string;
   href: string;
   image: string;
-  mobileImage: string;
   imageAlt: string;
-  position: string;
-  mobilePosition: string;
 };
 
 export type Benefit = {

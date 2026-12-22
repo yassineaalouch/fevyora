@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ChevronLeft } from "lucide-react";
+import { ProductGallery } from "@/components/catalog/ProductGallery";
 import { ProductPurchase } from "@/components/catalog/ProductPurchase";
 import { Container } from "@/components/ui/Container";
 import { getProduct, products } from "@/lib/data";
@@ -36,16 +36,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           Retour
         </Link>
-        <div className="relative aspect-[3/4] overflow-hidden rounded-[28px] bg-beige">
-          <Image
-            src={product.image}
-            alt={product.imageAlt}
-            fill
-            priority
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
-          />
-        </div>
+        <ProductGallery images={product.gallery ?? [product.image]} alt={product.imageAlt} />
       </div>
       <ProductPurchase product={product} />
     </Container>

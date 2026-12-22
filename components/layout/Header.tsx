@@ -1,24 +1,20 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import {
-  ChevronDown,
-  Heart,
-  Menu,
-  Search,
-  ShoppingBag,
-  User,
-  X,
-} from "lucide-react";
+import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
+import { FlowerArt, SocialIcon } from "@/components/icons/BrandIcons";
 import { Container } from "@/components/ui/Container";
+import { openCartDrawer } from "@/lib/cart-ui";
 import { mainNav, socialLinks } from "@/lib/data";
 import type { NavLink } from "@/lib/types";
-import { FlowerArt, SocialIcon } from "@/components/icons/BrandIcons";
 import { useCart, useWishlist } from "@/lib/shop";
+
+const leftNav = mainNav.filter(
+  (item) => item.href === "/boutique" || item.href === "/collections" || item.href === "/a-propos",
+);
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -38,9 +34,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const [canAnimate, setCanAnimate] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -48,27 +42,10 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
-    const frame = requestAnimationFrame(() => setCanAnimate(true));
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
-  useEffect(() => {
-    const el = headerRef.current;
-    if (!el) return;
-    const publish = () => {
-      if (window.scrollY > 12) return;
-      document.documentElement.style.setProperty("--nav-height", `${el.offsetHeight}px`);
-    };
-    publish();
-    const observer = new ResizeObserver(publish);
-    observer.observe(el);
-    return () => observer.disconnect();
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -87,20 +64,15 @@ export function Header() {
     };
   }, [menuOpen]);
 
-  const motion = canAnimate ? "transition-all duration-500 ease-out" : "";
-
   return (
     <header
-      ref={headerRef}
-      className={`sticky top-0 z-40 ${motion} ${
-        scrolled || menuOpen
-          ? "bg-cream shadow-[0_1px_0_rgba(43,23,21,0.08)]"
-          : "bg-cream shadow-none lg:bg-transparent"
+      className={`sticky top-0 z-40 bg-cream ${
+        scrolled || menuOpen ? "shadow-[0_1px_0_rgba(43,23,21,0.08)]" : ""
       }`}
     >
-      <Container className={`${motion} ${scrolled ? "py-2" : "py-2.5 lg:pt-3.5 lg:pb-12"}`}>
-        <div className="relative grid grid-cols-[auto_1fr_auto] items-center gap-3 lg:grid-cols-[1fr_auto_1fr]">
-          <div className="flex items-center justify-self-start">
+      <Container className="py-2.5 lg:py-3.5">
+        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 lg:grid-cols-[1fr_auto_1fr] lg:gap-6">
+          <div className="flex items-center">
             <button
               type="button"
               className="grid h-10 w-10 place-items-center rounded-full text-ink hover:bg-ivory lg:hidden"
@@ -110,110 +82,60 @@ export function Header() {
             >
               <Menu className="h-5 w-5" strokeWidth={1.5} />
             </button>
+            <nav className="hidden lg:block" aria-label="Navigation principale">
+              <ul className="flex items-center gap-7 text-[14px] text-ink">
+                {leftNav.map((item) => (
+                  <li
+                    key={item.href}
+                    className="relative"
+                    onMouseEnter={() => item.children && setOpenMenu(item.label)}
+                    onMouseLeave={() => setOpenMenu(null)}
+                  >
+                    {item.children ? (
+                      <DesktopMenu
+                        item={item}
+                        pathname={pathname}
+                        open={openMenu === item.label}
+                        onToggle={() =>
+                          setOpenMenu((current) => (current === item.label ? null : item.label))
+                        }
+                        onClose={() => setOpenMenu(null)}
+                      />
+                    ) : (
+                      <Link
+                        href={item.href}
+                        aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                        className={`nav-link ${isActive(pathname, item.href) ? "nav-link-active" : ""}`}
+                      >
+                        {item.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+
+          <div className="justify-self-center">
+            <Link href="/" aria-label="FEVYORA, accueil" className="inline-flex">
+              <span className="lg:hidden">
+                <Logo size="sm" />
+              </span>
+              <span className="hidden lg:inline-flex">
+                <Logo size="md" />
+              </span>
+            </Link>
+          </div>
+
+          <div className="flex items-center justify-end gap-0.5 sm:gap-1">
             <Link
-              href="/"
-              aria-label="FEVYORA, accueil"
-              aria-hidden={!scrolled}
-              tabIndex={scrolled ? undefined : -1}
-              className={`hidden overflow-hidden lg:inline-flex ${motion} ${
-                scrolled ? "w-11 opacity-100" : "pointer-events-none w-0 opacity-0"
-              }`}
+              href="/contact"
+              aria-current={isActive(pathname, "/contact") ? "page" : undefined}
+              className="mr-2 hidden text-sm text-ink lg:inline"
             >
-              <Image
-                src="/images/logo/logo.webp"
-                alt=""
-                width={337}
-                height={347}
-                className="h-11 w-11 shrink-0 object-contain"
-              />
+              Contact
             </Link>
-            <form
-              action="/recherche"
-              role="search"
-              className={`hidden lg:block ${motion} ${scrolled ? "ml-3 w-[10.5rem] xl:w-60" : "ml-0 w-[13.5rem] xl:w-[15.5rem]"}`}
-            >
-              <label htmlFor="site-search" className="sr-only">
-                Rechercher un article
-              </label>
-              <div className="relative">
-                <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
-                />
-                <input
-                  id="site-search"
-                  name="q"
-                  type="search"
-                  placeholder="Rechercher un article..."
-                  className="h-9 w-full rounded-full border border-beige/90 bg-ivory pr-4 pl-10 text-[13px] text-ink outline-none placeholder:text-muted/75 focus:border-burgundy/30"
-                />
-              </div>
-            </form>
-          </div>
-
-          <div
-            className={`hidden min-w-0 justify-self-center overflow-hidden lg:block ${motion} ${
-              scrolled ? "pointer-events-none max-h-0 max-w-0 opacity-0" : "max-h-28 max-w-sm opacity-100"
-            }`}
-          >
-            <Link
-              href="/"
-              aria-label="FEVYORA, accueil"
-              aria-hidden={scrolled}
-              tabIndex={scrolled ? -1 : undefined}
-              className="inline-flex"
-            >
-              <Logo size="lg" />
-            </Link>
-          </div>
-
-          <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 lg:hidden">
-            <Link href="/" aria-label="FEVYORA, accueil" className="pointer-events-auto inline-flex">
-              <Logo size="sm" />
-            </Link>
-          </div>
-
-          <nav
-            className={`absolute left-1/2 z-30 hidden lg:block ${motion} ${
-              scrolled ? "top-1/2 -translate-x-1/2 -translate-y-1/2" : "top-full -translate-x-1/2 translate-y-2.5"
-            }`}
-            aria-label="Navigation principale"
-          >
-            <ul className={`flex items-center gap-8 whitespace-nowrap text-[14px] text-ink ${motion} ${scrolled ? "gap-7 text-[13px]" : ""}`}>
-              {mainNav.map((item) => (
-                <li
-                  key={item.href}
-                  className="relative"
-                  onMouseEnter={() => item.children && setOpenMenu(item.label)}
-                  onMouseLeave={() => setOpenMenu(null)}
-                >
-                  {item.children ? (
-                    <DesktopMenu
-                      item={item}
-                      pathname={pathname}
-                      open={openMenu === item.label}
-                      onToggle={() =>
-                        setOpenMenu((current) => (current === item.label ? null : item.label))
-                      }
-                      onClose={() => setOpenMenu(null)}
-                    />
-                  ) : (
-                    <Link
-                      href={item.href}
-                      aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                      className={`nav-link ${isActive(pathname, item.href) ? "nav-link-active" : ""}`}
-                    >
-                      {item.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className={`flex items-center justify-end gap-0.5 sm:gap-1 ${scrolled ? "col-start-3" : ""}`}>
-            <Link href="/recherche" aria-label="Rechercher" className="icon-link mobile-only">
+            <Link href="/recherche" aria-label="Rechercher" className="icon-link">
               <Search className="h-[18px] w-[18px]" strokeWidth={1.5} />
             </Link>
             <Link href="/compte" aria-label="Compte" className="icon-link desktop-only">
@@ -222,12 +144,17 @@ export function Header() {
             <Link href="/favoris" aria-label="Favoris" className="icon-link">
               <Heart className="h-[18px] w-[18px]" strokeWidth={1.5} />
             </Link>
-            <Link href="/panier" aria-label={`Panier, ${count} article${count > 1 ? "s" : ""}`} className="icon-link desktop-only">
+            <button
+              type="button"
+              aria-label={`Panier, ${count} article${count > 1 ? "s" : ""}`}
+              className="icon-link desktop-only"
+              onClick={openCartDrawer}
+            >
               <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.5} />
               <span className="absolute -top-0.5 -right-0.5 flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-burgundy px-1 text-[9px] leading-none text-ivory">
                 {cartCountLabel(count)}
               </span>
-            </Link>
+            </button>
           </div>
         </div>
       </Container>
@@ -255,30 +182,51 @@ export function Header() {
               </button>
             </div>
             <ul className="relative mt-8 flex-1 space-y-1 overflow-y-auto px-4 pb-6">
-              {[
-                { href: "/", label: "Accueil" },
-                { href: "/collections", label: "Collections" },
-                { href: "/favoris", label: "Favoris", badge: wishlist.length },
-                { href: "/panier", label: "Panier", badge: count },
-                { href: "/compte", label: "Compte" },
-                { href: "/a-propos", label: "À propos" },
-                { href: "/contact", label: "Contact" },
-              ].map((item) => (
+              {(
+                [
+                  { href: "/", label: "Accueil" },
+                  { href: "/boutique", label: "Boutique" },
+                  { href: "/collections", label: "Collections" },
+                  { href: "/favoris", label: "Favoris", badge: wishlist.length },
+                  { href: "/panier", label: "Panier", badge: count, action: "cart" as const },
+                  { href: "/compte", label: "Compte" },
+                  { href: "/a-propos", label: "À propos" },
+                  { href: "/contact", label: "Contact" },
+                ] as const
+              ).map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                    className={`flex items-center justify-between rounded-2xl px-4 py-3 text-lg ${
-                      isActive(pathname, item.href) ? "bg-ivory/15" : ""
-                    }`}
-                  >
-                    {item.label}
-                    {item.badge ? (
-                      <span className="grid h-5 min-w-5 place-items-center rounded-full bg-ivory px-1 text-xs text-burgundy">
-                        {item.badge}
-                      </span>
-                    ) : null}
-                  </Link>
+                  {"action" in item && item.action === "cart" ? (
+                    <button
+                      type="button"
+                      className="flex w-full items-center justify-between rounded-2xl px-4 py-3 text-lg"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        openCartDrawer();
+                      }}
+                    >
+                      {item.label}
+                      {item.badge ? (
+                        <span className="grid h-5 min-w-5 place-items-center rounded-full bg-ivory px-1 text-xs text-burgundy">
+                          {item.badge}
+                        </span>
+                      ) : null}
+                    </button>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                      className={`flex items-center justify-between rounded-2xl px-4 py-3 text-lg ${
+                        isActive(pathname, item.href) ? "bg-ivory/15" : ""
+                      }`}
+                    >
+                      {item.label}
+                      {"badge" in item && item.badge ? (
+                        <span className="grid h-5 min-w-5 place-items-center rounded-full bg-ivory px-1 text-xs text-burgundy">
+                          {item.badge}
+                        </span>
+                      ) : null}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

@@ -5,6 +5,7 @@ import { FormEvent, useState } from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { FlowerArt } from "@/components/icons/BrandIcons";
 import { images } from "@/lib/data";
+import { metaTrack } from "@/lib/meta";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -27,6 +28,7 @@ export function BoutiqueNewsletter() {
       return;
     }
     setError("");
+    metaTrack("Lead", { content_name: "newsletter" }, { email: value });
     setSuccess("Merci. Vous êtes bien inscrite à la newsletter.");
     setEmail("");
   };

@@ -64,12 +64,14 @@ alter table public.fevyora_coupons enable row level security;
 alter table public.fevyora_visitors enable row level security;
 alter table public.fevyora_events enable row level security;
 
-insert into public.fevyora_products (slug, name, price, compare_at, collection, detail, sizes)
-values
-  ('ensemble-elegant', 'Ensemble Élégant', 499, 699, 'ensembles', 'Veste courte · jupe ample', array['S','M','L']),
-  ('robe-a-volants', 'Robe à Volants', 599, 799, 'abayas-robes', 'Volants · jupe longue', array['XS','S','M','L']),
-  ('ensemble-chic', 'Ensemble Chic', 549, 749, 'jupes-tops', 'Top olive · jupe ivoire', array['S','M','L','XL']),
-  ('jupe-longue-premium', 'Jupe Longue Premium', 399, 499, 'jupes-tops', 'Jupe ample · veste croisée', array['M','L','XL','XXL']),
-  ('veste-courte', 'Veste Courte', 449, 599, 'ensembles', 'Col festonné · boutons nacrés', array['XS','S','M']),
-  ('robe-longue-elegante', 'Robe Longue Élégante', 479, 599, 'vestes-manteaux', 'Manteau long · robe noire', array['S','M','L','XL'])
-on conflict (slug) do nothing;
+-- Le catalogue réel est dans lib/catalog.ts. Les anciens produits de démo restent inactifs.
+update public.fevyora_products
+set active = false
+where slug in (
+  'ensemble-elegant',
+  'robe-a-volants',
+  'ensemble-chic',
+  'jupe-longue-premium',
+  'veste-courte',
+  'robe-longue-elegante'
+);

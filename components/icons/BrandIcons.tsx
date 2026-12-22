@@ -102,34 +102,21 @@ export function TikTokIcon({ className }: IconProps) {
   );
 }
 
-export function YouTubeIcon({ className }: IconProps) {
+export function FacebookIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <rect x="2.8" y="6" width="18.4" height="12" rx="3.2" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M10.4 9.4v5.2L15.2 12l-4.8-2.6Z" fill="currentColor" />
-    </svg>
-  );
-}
-
-export function PinterestIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="8.4" stroke="currentColor" strokeWidth="1.4" />
       <path
-        d="M10.6 17.6c.3-1.1.7-2.3.9-3.4-.6-.9-.8-2-.5-3 .4-1.2 1.6-1.8 2.7-1.3 1.2.5 1.8 1.8 1.5 3.2-.2 1.3-1.2 2.2-2.3 2.2-.5 0-1-.2-1.2-.7"
-        stroke="currentColor"
-        strokeWidth="1.3"
-        strokeLinecap="round"
+        fill="currentColor"
+        d="M14.1 8.5h2.2V5.5h-2.2c-2.2 0-3.6 1.4-3.6 3.6v1.5H8.4V13h2.1v7h2.9v-7h2.4l.4-2.4h-2.8V9.3c0-.5.3-.8.9-.8Z"
       />
     </svg>
   );
 }
 
 const socialIcons = {
+  facebook: FacebookIcon,
   instagram: InstagramIcon,
   tiktok: TikTokIcon,
-  youtube: YouTubeIcon,
-  pinterest: PinterestIcon,
 } as const;
 
 export function SocialIcon({

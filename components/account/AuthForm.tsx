@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { listFavorites, login, recover, referredBy, signup, syncFavorite } from "@/lib/account";
+import { metaTrack } from "@/lib/meta";
 import { getWishSnapshot, replaceWishlist } from "@/lib/shop";
 
 const field = "mt-1.5 h-11 w-full rounded-full border border-beige bg-white px-4 outline-none";
@@ -37,12 +38,15 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         return;
       }
       if (mode === "signup") {
+        const fullName = String(form.get("fullName") ?? "");
+        const phone = String(form.get("phone") ?? "");
         const result = await signup({
-          fullName: String(form.get("fullName") ?? ""),
+          fullName,
           email,
-          phone: String(form.get("phone") ?? ""),
+          phone,
           password,
         });
+        metaTrack("CompleteRegistration", { status: "complete" }, { email, phone, firstName: fullName });
         if (result.confirmEmail) {
           setInfo("Compte créé. Connectez-vous avec cet email.");
           return;

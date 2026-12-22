@@ -1,30 +1,49 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { SocialIcon } from "@/components/icons/BrandIcons";
-import { LanguageSelect } from "@/components/layout/LanguageSelect";
 import { Container } from "@/components/ui/Container";
-import { footerLinks, socialLinks } from "@/lib/data";
+import { socialLinks } from "@/lib/data";
 
-export function Footer({ className = "hidden bg-burgundy text-ivory lg:block" }: { className?: string }) {
+const usefulLinks = [
+  { href: "/boutique", label: "Boutique" },
+  { href: "/collections", label: "Collections" },
+  { href: "/a-propos", label: "À propos" },
+  { href: "/contact", label: "Contact" },
+];
+
+export function Footer() {
   return (
-    <footer className={className}>
-      <Container className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-3 lg:py-16">
+    <footer className="border-t border-ink/10 bg-cream pb-[calc(4.25rem+env(safe-area-inset-bottom))] text-ink lg:pb-0">
+      <Container className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr] lg:gap-8 lg:py-14">
         <div>
           <Link href="/" aria-label="FEVYORA, accueil">
-            <Logo tone="light" />
+            <Logo />
           </Link>
         </div>
 
         <div>
           <p className="font-serif text-xl">Liens utiles</p>
-          <ul className="mt-4 space-y-2.5 text-sm text-ivory/80">
-            {footerLinks.map((link) => (
+          <ul className="mt-4 space-y-2.5 text-sm text-muted">
+            {usefulLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="transition hover:text-ivory">
+                <Link href={link.href} className="transition hover:text-ink">
                   {link.label}
                 </Link>
               </li>
             ))}
+          </ul>
+        </div>
+
+        <div>
+          <p className="font-serif text-xl">Notre service</p>
+          <ul className="mt-4 space-y-2.5 text-sm text-muted">
+            <li>Livraison partout au Maroc</li>
+            <li>Paiement à la livraison</li>
+            <li>
+              <Link href="/contact" className="transition hover:text-ink">
+                Écrire au service client
+              </Link>
+            </li>
           </ul>
         </div>
 
@@ -38,21 +57,25 @@ export function Footer({ className = "hidden bg-burgundy text-ivory lg:block" }:
                   target="_blank"
                   rel="noreferrer"
                   aria-label={item.name}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/25 text-ivory transition hover:bg-white/10"
+                  className="grid h-9 w-9 place-items-center rounded-full border border-ink/15 text-ink transition hover:border-burgundy hover:text-burgundy"
                 >
-                  <SocialIcon name={item.icon} className="h-[18px] w-[18px]" />
+                  <SocialIcon name={item.icon} className="h-[16px] w-[16px]" />
                 </a>
               </li>
             ))}
           </ul>
         </div>
+
+        <div>
+          <p className="font-serif text-xl">Paiement</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted">À la livraison, en espèces.</p>
+        </div>
       </Container>
 
-      <div className="border-t border-white/15">
-        <Container className="flex flex-col items-center gap-3 pt-4 pb-3 text-sm text-ivory/75 sm:flex-row sm:justify-between sm:py-5">
+      <div className="border-t border-ink/10">
+        <Container className="flex flex-col gap-2 py-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:text-sm">
           <p>© 2026 FEVYORA. Tous droits réservés.</p>
-          <span className="hidden h-1.5 w-1.5 rotate-45 bg-ivory/70 sm:block" aria-hidden="true" />
-          <LanguageSelect />
+          <p>Conçu avec ♥ au Maroc</p>
         </Container>
       </div>
     </footer>

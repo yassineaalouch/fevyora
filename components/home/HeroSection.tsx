@@ -3,8 +3,76 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Heart } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Container } from "@/components/ui/Container";
 import { heroSlides } from "@/lib/data";
+import type { HeroSlide } from "@/lib/types";
+
+function pad(value: number) {
+  return String(value).padStart(2, "0");
+}
+
+function HeroCopy({ slide }: { slide: HeroSlide }) {
+  return (
+    <div key={slide.id} className="animate-rise">
+      <p className="flex items-center gap-3 text-[11px] tracking-[0.36em] text-ink uppercase">
+        <span className="h-px w-8 bg-ink/35" aria-hidden="true" />
+        {slide.eyebrow}
+        <span className="h-px w-8 bg-ink/35" aria-hidden="true" />
+      </p>
+      <h1 className="mt-4 font-serif text-[3.15rem] leading-[0.92] font-medium tracking-[-0.02em] text-[#3c2422] sm:text-6xl lg:text-[4rem]">
+        <span className="block">{slide.title[0]}</span>
+        <span className="block">{slide.title[1]}</span>
+      </h1>
+      <p className="mt-4 max-w-xs font-serif text-lg leading-snug text-ink/80 italic whitespace-pre-line lg:text-xl">
+        {slide.description}
+      </p>
+      <Link
+        href={slide.href}
+        className="mt-6 inline-flex items-center gap-2 rounded-[10px] bg-burgundy px-5 py-3 text-sm text-ivory transition hover:bg-wine"
+      >
+        {slide.cta}
+        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </Link>
+    </div>
+  );
+}
+
+function HeroControls({
+  index,
+  onPrev,
+  onNext,
+  className = "",
+}: {
+  index: number;
+  onPrev: () => void;
+  onNext: () => void;
+  className?: string;
+}) {
+  return (
+    <div className={`flex items-center gap-3 text-sm text-ink ${className}`}>
+      <span className="tracking-[0.16em] tabular-nums">
+        {pad(index + 1)} — {pad(heroSlides.length)}
+      </span>
+      <button
+        type="button"
+        className="grid h-9 w-9 place-items-center rounded-full border border-ink/15 bg-white/80 transition hover:bg-white"
+        aria-label="Image précédente"
+        onClick={onPrev}
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        className="grid h-9 w-9 place-items-center rounded-full border border-ink/15 bg-white/80 transition hover:bg-white"
+        aria-label="Image suivante"
+        onClick={onNext}
+      >
+        <ChevronRight className="h-4 w-4" />
+      </button>
+    </div>
+  );
+}
 
 export function HeroSection() {
   const [index, setIndex] = useState(0);
@@ -30,140 +98,43 @@ export function HeroSection() {
     <section
       className="bg-cream"
       aria-roledescription="carousel"
-      aria-label="Collection FEVYORA"
+      aria-label="Nouvelle collection FEVYORA"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
     >
-      <div className="pt-2 lg:hidden">
-        <div className="relative min-h-[520px] overflow-hidden">
-          <HeroImages mobile />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/20 to-transparent" />
-          <div className="relative flex min-h-[520px] max-w-[16rem] flex-col justify-end p-6 text-ivory">
-            <h1 className="font-serif text-[2.6rem] leading-[0.92] font-medium">
-              <span className="block">{slide.title[0]}</span>
-              <span className="mt-1 flex items-end gap-2">
-                {slide.title[1]}
-                <span className="mb-1 font-script text-4xl font-normal">
-                  {slide.script}
-                  <Heart className="mb-1 ml-1 inline h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                </span>
-              </span>
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed whitespace-pre-line text-ivory/90">{slide.description}</p>
-            <Link
-              href={slide.href}
-              className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-burgundy px-4 py-2.5 text-sm text-ivory"
-            >
-              {slide.cta}
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
+      <div className="relative">
+        <div className="relative h-[480px] overflow-hidden sm:h-[540px] lg:h-[min(700px,76vh)]">
+          {heroSlides.map((item, itemIndex) => {
+            const active = itemIndex === index;
+            return (
+              <Image
+                key={item.id}
+                src={item.image}
+                alt={active ? item.imageAlt : ""}
+                fill
+                {...(itemIndex === 0 ? { preload: true as const } : {})}
+                sizes="100vw"
+                className={`object-cover object-[70%_center] transition-opacity duration-700 lg:object-[center_40%] ${
+                  active ? "opacity-100" : "opacity-0"
+                }`}
+                aria-hidden={!active}
+              />
+            );
+          })}
+          <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[50%] bg-gradient-to-r from-[#f6efe8]/85 via-[#f6efe8]/40 to-transparent lg:block" />
         </div>
-      </div>
-
-      <div className="relative hidden h-[min(50.5vw,calc(100svh-2.5rem))] -mt-[var(--nav-height)] lg:block">
-        <HeroImages />
-        <div className="relative mx-auto flex h-full w-full max-w-[1360px] items-center px-8 pt-[var(--nav-height)] xl:px-14">
-          <div className="w-[min(100%,30rem)]">
-            <HeroCopy />
+        <Container className="relative py-7 lg:absolute lg:inset-0 lg:flex lg:items-center lg:py-0">
+          <div className="max-w-[26rem]">
+            <HeroCopy slide={slide} />
           </div>
-        </div>
-        <HeroControls onPrev={() => go(-1)} onNext={() => go(1)} index={index} />
+          <HeroControls
+            index={index}
+            onPrev={() => go(-1)}
+            onNext={() => go(1)}
+            className="mt-6 lg:absolute lg:bottom-7 lg:left-10 lg:mt-0"
+          />
+        </Container>
       </div>
     </section>
   );
-
-  function HeroCopy() {
-    return (
-      <div key={slide.id} className="animate-rise">
-        <p className="flex items-center gap-4 text-[10px] tracking-[0.42em] text-ink uppercase sm:text-[11px]">
-          {slide.eyebrow}
-          <span className="h-px w-14 bg-ink/40 sm:w-20" aria-hidden="true" />
-        </p>
-        <h1 className="mt-3 font-serif text-[2.85rem] leading-[0.9] font-medium tracking-[-0.015em] text-ink sm:text-[3.4rem] lg:mt-4 lg:text-[3.55rem] xl:text-[4.15rem]">
-          <span className="block">{slide.title[0]}</span>
-          <span className="mt-1 flex flex-wrap items-end gap-x-3 gap-y-1 lg:gap-x-4">
-            <span>{slide.title[1]}</span>
-            <span className="mb-0.5 inline-flex items-end font-script text-[2.15rem] leading-none font-normal text-ink sm:text-[2.6rem] lg:mb-1 lg:text-[2.7rem] xl:text-[3.05rem]">
-              {slide.script}
-              <Heart
-                className="mb-1 ml-1.5 h-[0.42em] w-[0.42em]"
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
-            </span>
-          </span>
-        </h1>
-        <p className="mt-4 max-w-[16.5rem] text-[13.5px] leading-relaxed whitespace-pre-line text-muted lg:mt-5 lg:text-sm">
-          {slide.description}
-        </p>
-        <Link
-          href={slide.href}
-          className="mt-5 inline-flex items-center gap-2.5 rounded-full bg-burgundy px-5 py-3 text-[13.5px] text-ivory transition hover:bg-wine lg:mt-6"
-        >
-          {slide.cta}
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-      </div>
-    );
-  }
-
-  function HeroImages({ mobile = false }: { mobile?: boolean }) {
-    return heroSlides.map((item, itemIndex) => {
-      const active = itemIndex === index;
-      return (
-        <Image
-          key={`${item.id}-${mobile ? "m" : "d"}`}
-          src={mobile ? item.mobileImage : item.image}
-          alt={active ? item.imageAlt : ""}
-          fill
-          priority={itemIndex === 0}
-          sizes={
-            mobile
-              ? "(max-width: 1023px) 100vw, 1px"
-              : "(min-width: 1024px) 100vw, 1px"
-          }
-          className={`object-cover transition-opacity duration-700 ${active ? "opacity-100" : "opacity-0"}`}
-          style={{ objectPosition: mobile ? item.mobilePosition : item.position }}
-          aria-hidden={!active}
-        />
-      );
-    });
-  }
-
-  function HeroControls({
-    onPrev,
-    onNext,
-    index: current,
-  }: {
-    onPrev: () => void;
-    onNext: () => void;
-    index: number;
-  }) {
-    return (
-      <div className="absolute right-5 bottom-4 z-10 flex items-center gap-2.5 text-[13px] text-ink/80 sm:right-8 sm:bottom-5">
-        <span className="mr-1 tracking-[0.14em] tabular-nums">
-          {current + 1} / {heroSlides.length}
-        </span>
-        <button
-          type="button"
-          className="grid h-8 w-8 place-items-center rounded-full border border-ink/15 bg-ivory/75 backdrop-blur-sm transition hover:bg-ivory"
-          aria-label="Image précédente"
-          onClick={onPrev}
-        >
-          <ChevronLeft className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          className="grid h-8 w-8 place-items-center rounded-full border border-ink/15 bg-ivory/75 backdrop-blur-sm transition hover:bg-ivory"
-          aria-label="Image suivante"
-          onClick={onNext}
-        >
-          <ChevronRight className="h-4 w-4" />
-        </button>
-      </div>
-    );
-  }
 }

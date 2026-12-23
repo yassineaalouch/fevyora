@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { FlowerArt, SocialIcon } from "@/components/icons/BrandIcons";
 import { Container } from "@/components/ui/Container";
@@ -138,9 +138,6 @@ export function Header() {
             <Link href="/recherche" aria-label="Rechercher" className="icon-link">
               <Search className="h-[18px] w-[18px]" strokeWidth={1.5} />
             </Link>
-            <Link href="/compte" aria-label="Compte" className="icon-link desktop-only">
-              <User className="h-[18px] w-[18px]" strokeWidth={1.5} />
-            </Link>
             <Link href="/favoris" aria-label="Favoris" className="icon-link">
               <Heart className="h-[18px] w-[18px]" strokeWidth={1.5} />
             </Link>
@@ -189,7 +186,6 @@ export function Header() {
                   { href: "/collections", label: "Collections" },
                   { href: "/favoris", label: "Favoris", badge: wishlist.length },
                   { href: "/panier", label: "Panier", badge: count, action: "cart" as const },
-                  { href: "/compte", label: "Compte" },
                   { href: "/a-propos", label: "À propos" },
                   { href: "/contact", label: "Contact" },
                 ] as const

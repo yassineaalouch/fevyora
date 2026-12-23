@@ -1,21 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { swatchFor, type ProductGroup } from "@/lib/families";
+import { preferBordeaux, swatchFor, type ProductGroup } from "@/lib/families";
 import type { Product } from "@/lib/types";
 
 export function useVariantSelection(group: ProductGroup, preferredSlug?: string) {
+  const variants = preferBordeaux(group.variants);
   const preferred =
-    preferredSlug && group.variants.some((item) => item.slug === preferredSlug)
+    preferredSlug && variants.some((item) => item.slug === preferredSlug)
       ? preferredSlug
-      : group.variants[0]?.slug ?? "";
+      : variants[0]?.slug ?? "";
   const [slug, setSlug] = useState(preferred);
 
   useEffect(() => {
     setSlug(preferred);
   }, [group.id, preferred]);
 
-  const product = group.variants.find((item) => item.slug === slug) ?? group.variants[0];
+  const product = variants.find((item) => item.slug === slug) ?? variants[0];
   return { product, setSlug };
 }
 

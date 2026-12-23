@@ -33,11 +33,11 @@ export const metadata: Metadata = {
     template: "%s | FEVYORA",
   },
   description:
-    "Manteaux, capes, ensembles et jupes FEVYORA pour femmes. Livraison gratuite partout au Maroc, paiement à la livraison.",
+    "Robes, manteaux, capes, ensembles et jupes FEVYORA pour femmes. Livraison gratuite partout au Maroc, paiement à la livraison.",
   openGraph: {
     title: "FEVYORA | More than fashion.",
     description:
-      "Manteaux, capes, ensembles et jupes. Livraison gratuite partout au Maroc, paiement à la livraison.",
+      "Robes, manteaux, capes, ensembles et jupes. Livraison gratuite partout au Maroc, paiement à la livraison.",
     locale: "fr_MA",
     type: "website",
   },

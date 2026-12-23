@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Heart, Home, LayoutGrid, ShoppingBag, User } from "lucide-react";
+import { Heart, Home, LayoutGrid, ShoppingBag } from "lucide-react";
 import { openCartDrawer, useCartDrawerOpen } from "@/lib/cart-ui";
 import { useCart, useWishlist } from "@/lib/shop";
 
@@ -12,7 +12,6 @@ const tabs = [
   { href: "/collections", label: "Collections", icon: LayoutGrid },
   { href: "/favoris", label: "Favoris", icon: Heart },
   { href: "/panier", label: "Panier", icon: ShoppingBag, action: "cart" as const },
-  { href: "/compte", label: "Compte", icon: User },
 ] as const;
 
 function active(pathname: string, href: string) {
@@ -36,7 +35,7 @@ export function MobileTabBar() {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/10 bg-ivory/95 backdrop-blur lg:hidden"
       aria-label="Navigation mobile"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-5 px-1 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))]">
+      <ul className="mx-auto grid max-w-lg grid-cols-4 px-1 pt-1.5 pb-[max(0.4rem,env(safe-area-inset-bottom))]">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isCart = "action" in tab && tab.action === "cart";

@@ -3,8 +3,10 @@ import Link from "next/link";
 import { productBySlug } from "@/lib/home";
 
 export function HeroSection() {
-  const coat = productBySlug("manteau-bordeaux");
+  const coat = productBySlug("manteau-long-bordeaux");
   const cape = productBySlug("cape-ivoire");
+  const capeHero =
+    cape.gallery?.find((src) => src.includes("05%20poche")) ?? cape.image;
 
   return (
     <section className="relative bg-burgundy text-ivory" aria-labelledby="hero-title">
@@ -38,7 +40,7 @@ export function HeroSection() {
         </div>
         <div className="relative hidden border-l border-burgundy lg:block">
           <Image
-            src={cape.image}
+            src={capeHero}
             alt={cape.imageAlt}
             fill
             sizes="34vw"

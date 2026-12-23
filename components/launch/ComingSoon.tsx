@@ -82,9 +82,9 @@ export function ComingSoon() {
   return (
     <div className="fixed inset-0 overflow-hidden bg-[#f4e6dc] text-burgundy">
       <picture>
-        <source media="(min-width: 768px)" srcSet="/images/launch/silk-ivory.jpg" />
+        <source media="(min-width: 768px)" srcSet="/images/launch/silk-ivory.webp" />
         <img
-          src="/images/launch/silk-ivory-mobile.jpg"
+          src="/images/launch/silk-ivory-mobile.webp"
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />

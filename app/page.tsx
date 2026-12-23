@@ -9,7 +9,7 @@ import { SignatureSection } from "@/components/home/SignatureSection";
 
 export const metadata: Metadata = {
   description:
-    "Manteaux, capes, ensembles et jupes FEVYORA. Livraison gratuite partout au Maroc, paiement à la livraison.",
+    "Robes, manteaux, capes, ensembles et jupes FEVYORA. Livraison gratuite partout au Maroc, paiement à la livraison.",
   alternates: { canonical: "/" },
 };
 

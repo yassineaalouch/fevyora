@@ -59,10 +59,10 @@ export function ProductPurchase({ product: initial }: { product: Product }) {
     <div className="pt-6 lg:pt-0">
       <h1 className="font-serif text-4xl leading-tight text-ink lg:text-5xl">{product.name}</h1>
       <p className="mt-3 flex flex-wrap items-baseline gap-3">
-        <span className="text-xl text-ink">{formatPrice(product.price)}</span>
         {product.compareAt && product.compareAt > product.price ? (
           <span className="text-sm text-muted line-through">{formatPrice(product.compareAt)}</span>
         ) : null}
+        <span className="text-xl text-ink">{formatPrice(product.price)}</span>
       </p>
       <p className="mt-1 text-sm text-muted">Livraison gratuite, paiement à la livraison.</p>
       <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink/85">{product.detail}</p>

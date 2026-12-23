@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 export const metadata: Metadata = {
   title: "Boutique",
   description:
-    "Manteaux, capes, ensembles, jupes et maille FEVYORA. Livraison gratuite partout au Maroc, paiement à la livraison.",
+    "Robes, manteaux, capes, ensembles, jupes et maille FEVYORA. Livraison gratuite partout au Maroc, paiement à la livraison.",
 };
 
 export default function BoutiquePage() {

@@ -56,7 +56,12 @@ function QuickAddSheet({ product }: { product: Product }) {
             <h2 id="quick-add-title" className="font-serif text-2xl leading-tight text-ink">
               {product.name}
             </h2>
-            <p className="mt-1 text-sm text-ink">{formatPrice(product.price)}</p>
+            <p className="mt-1 flex items-baseline gap-2 text-sm">
+              {product.compareAt && product.compareAt > product.price ? (
+                <span className="text-muted line-through">{formatPrice(product.compareAt)}</span>
+              ) : null}
+              <span className="text-ink">{formatPrice(product.price)}</span>
+            </p>
             <Link
               href={productHref(product.slug)}
               onClick={closeQuickAdd}

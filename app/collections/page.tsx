@@ -7,14 +7,14 @@ import { groupProducts } from "@/lib/families";
 
 export const metadata: Metadata = {
   title: "Collections",
-  description: "Ensembles, jupes et tops, vestes et manteaux : les collections FEVYORA.",
+  description: "Robes, ensembles, jupes et tops, vestes et manteaux : les collections FEVYORA.",
 };
 
 export default function CollectionsPage() {
   return (
     <Container className="pt-8 pb-16 lg:pt-14 lg:pb-24">
       <h1 className="font-serif text-4xl text-ink lg:text-6xl">Collections</h1>
-      <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+      <ul className="mt-8 grid gap-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-6">
         {collections.map((collection, index) => {
           const count = groupProducts(getProductsByCollection(collection.slug)).length;
           return (

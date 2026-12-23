@@ -41,8 +41,8 @@ export function FabricFilm() {
   return (
     <section className="relative overflow-hidden bg-burgundy text-ivory" aria-labelledby="film-title">
       <picture>
-        <source media="(min-width: 768px)" srcSet="/videos/etoffe-large.jpg" />
-        <img src="/videos/etoffe-mobile.jpg" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+        <source media="(min-width: 768px)" srcSet="/videos/etoffe-large.webp" />
+        <img src="/videos/etoffe-mobile.webp" alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       </picture>
       <video
         ref={videoRef}

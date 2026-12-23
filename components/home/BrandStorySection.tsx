@@ -12,13 +12,13 @@ export function BrandStorySection() {
   return (
     <section className="border-t border-ink/10 py-14 lg:py-24" aria-labelledby="story-title">
       <Container className="grid items-center gap-8 lg:grid-cols-2 lg:gap-20">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-cream-deep">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-cream-deep">
           <Image
             src={product.image}
             alt={product.imageAlt}
             fill
             sizes="(min-width: 1024px) 45vw, 100vw"
-            className="object-cover object-top"
+            className="object-contain object-center"
           />
         </div>
         <div className="max-w-md">

@@ -7,6 +7,7 @@ import { LineSize } from "@/components/cart/LineSize";
 import { OrderForm, type PlacedOrder } from "@/components/cart/OrderForm";
 import { FillImage } from "@/components/catalog/FillImage";
 import { apiBase } from "@/lib/api";
+import { COUPON_LIMIT_MESSAGE, couponUsesExhausted, rememberCouponUse } from "@/lib/coupons";
 import { formatPrice } from "@/lib/format";
 import { productHref, useLiveProducts } from "@/lib/live";
 import { metaInitiateCheckout } from "@/lib/meta";
@@ -61,10 +62,18 @@ export function CartView() {
   }
 
   const applyCoupon = async () => {
-    const code = coupon.trim();
-    setApplied(null);
+    const code = coupon.trim().toUpperCase();
     setCouponMessage("");
     if (!code) return;
+    if (applied?.code === code && applied.subtotal === total) {
+      setCouponMessage("Code appliqué.");
+      return;
+    }
+    setApplied(null);
+    if (couponUsesExhausted(code)) {
+      setCouponMessage(COUPON_LIMIT_MESSAGE);
+      return;
+    }
     try {
       const response = await fetch(`${apiBase()}/coupons/quote`, {
         method: "POST",
@@ -76,6 +85,7 @@ export function CartView() {
         setCouponMessage(payload.error || "Ce code n'est pas valide.");
         return;
       }
+      rememberCouponUse(code);
       setApplied({ code, discount: payload.discount, subtotal: total });
       setCouponMessage("Code appliqué.");
     } catch {

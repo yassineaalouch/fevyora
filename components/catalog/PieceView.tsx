@@ -48,7 +48,13 @@ export function PieceView() {
           <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           Retour
         </Link>
-        <ProductGallery images={product.gallery ?? [product.image]} alt={product.imageAlt} />
+        <ProductGallery
+          images={product.gallery ?? [product.image]}
+          alt={product.imageAlt}
+          slug={product.slug}
+          price={product.price}
+          compareAt={product.compareAt}
+        />
       </div>
       <ProductPurchase product={product} />
     </Container>

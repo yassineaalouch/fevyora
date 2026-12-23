@@ -90,7 +90,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
           ) : null}
         </nav>
         <div className="lg:grid lg:grid-cols-[1.15fr_1fr] lg:items-start lg:gap-16">
-          <ProductGallery images={product.gallery ?? [product.image]} alt={product.imageAlt} />
+          <ProductGallery
+            images={product.gallery ?? [product.image]}
+            alt={product.imageAlt}
+            slug={product.slug}
+            price={product.price}
+            compareAt={product.compareAt}
+          />
           <div className="lg:sticky lg:top-32">
             <ProductPurchase product={product} />
           </div>

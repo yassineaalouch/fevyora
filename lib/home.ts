@@ -19,15 +19,15 @@ export function productBySlug(slug: string) {
 
 /** Choix éditorial, sans lien avec un classement des ventes. */
 export const signaturePicks = [
-  "manteau-vert",
+  "manteau-bordeaux",
   "ensemble-saharienne-ivoire",
-  "cape-ivoire",
-  "jupe-tartan-marron",
-  "manteau-cuir-noir",
-  "polo-ivoire",
+  "cape-bordeaux",
+  "jupe-tartan-bordeaux",
+  "manteau-cuir-bordeaux",
+  "polo-bordeaux",
   "ensemble-maille-bleu",
   "veste-cuir-bordeaux",
 ].map(pick);
 
 /** Deux pièces vendues séparément, à porter ensemble. */
-export const lookPicks = ["polo-ivoire", "jupe-tartan-bordeaux"].map(pick);
+export const lookPicks = ["polo-bordeaux", "jupe-tartan-bordeaux"].map(pick);

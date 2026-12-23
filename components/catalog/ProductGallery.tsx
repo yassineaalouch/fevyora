@@ -1,10 +1,29 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { DiscountBadge } from "@/components/catalog/DiscountBadge";
 import { FillImage } from "@/components/catalog/FillImage";
+import { PhotoNote } from "@/components/catalog/PhotoNote";
+import { useLiveProducts } from "@/lib/live";
 
 /** Mobile : photos à faire glisser. Ordinateur : grille de deux colonnes. */
-export function ProductGallery({ images, alt }: { images: string[]; alt: string }) {
+export function ProductGallery({
+  images,
+  alt,
+  slug,
+  price,
+  compareAt,
+}: {
+  images: string[];
+  alt: string;
+  slug?: string;
+  price?: number;
+  compareAt?: number;
+}) {
+  const catalog = useLiveProducts();
+  const live = slug ? catalog.find((item) => item.slug === slug) : undefined;
+  const shownPrice = live?.price ?? price;
+  const shownCompareAt = live?.compareAt ?? compareAt;
   const shots = images.filter(Boolean);
   const trackRef = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
@@ -33,9 +52,13 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
               sizes="(min-width: 1024px) 30vw, 100vw"
               preload={shot === 0}
             />
+            {shot === 0 && shownPrice ? (
+              <DiscountBadge price={shownPrice} compareAt={shownCompareAt} />
+            ) : null}
           </li>
         ))}
       </ul>
+      <PhotoNote className="mt-2 px-5 sm:px-0" />
       {shots.length > 1 ? (
         <div className="flex justify-center lg:hidden">
           {shots.map((src, shot) => (

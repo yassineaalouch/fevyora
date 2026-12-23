@@ -10,13 +10,24 @@ export type ProductGroup = {
 const families: { id: string; name: string; match: (slug: string) => boolean }[] = [
   { id: "cape", name: "Cape", match: (slug) => slug.startsWith("cape-") },
   { id: "manteau-cuir", name: "Manteau cuir", match: (slug) => slug.startsWith("manteau-cuir-") },
-  { id: "manteau", name: "Manteau", match: (slug) => slug.startsWith("manteau-") },
+  { id: "manteau-long", name: "Manteau long", match: (slug) => slug.startsWith("manteau-long-") },
+  { id: "robe-capuche", name: "Robe à capuche", match: (slug) => slug.startsWith("robe-capuche-") },
+  {
+    id: "manteau",
+    name: "Manteau",
+    match: (slug) => slug === "manteau-vert" || slug === "manteau-bleu" || slug === "manteau-bordeaux" || slug === "manteau-camel",
+  },
   { id: "veste-cuir", name: "Veste cuir", match: (slug) => slug.startsWith("veste-cuir-") },
   { id: "gilet", name: "Gilet", match: (slug) => slug.startsWith("gilet-") },
   {
     id: "ensemble-saharienne",
     name: "Ensemble saharienne",
     match: (slug) => slug.startsWith("ensemble-saharienne-"),
+  },
+  {
+    id: "ensemble-veste-jupe",
+    name: "Ensemble veste et jupe",
+    match: (slug) => slug.startsWith("ensemble-veste-jupe-"),
   },
   {
     id: "polo-maille",
@@ -41,6 +52,20 @@ export function familyOf(product: Product) {
   return families.find((family) => family.match(product.slug)) ?? { id: product.slug, name: product.name };
 }
 
+function isBordeaux(product: Product) {
+  return product.colors?.includes("bordeaux") || product.slug.includes("bordeaux");
+}
+
+/** Bordeaux d'abord quand la pièce existe dans cette couleur. Sinon, l'ordre du catalogue reste. */
+export function preferBordeaux(variants: Product[]) {
+  const index = variants.findIndex(isBordeaux);
+  if (index <= 0) return variants;
+  const next = [...variants];
+  const [bordeaux] = next.splice(index, 1);
+  next.unshift(bordeaux);
+  return next;
+}
+
 export function groupProducts(products: Product[]): ProductGroup[] {
   const groups: ProductGroup[] = [];
   const index = new Map<string, ProductGroup>();
@@ -57,15 +82,16 @@ export function groupProducts(products: Product[]): ProductGroup[] {
     groups.push(group);
   }
 
-  return groups.map((group) =>
-    group.variants.length === 1 ? { ...group, name: group.variants[0].name } : group,
-  );
+  return groups.map((group) => {
+    const variants = preferBordeaux(group.variants);
+    return variants.length === 1 ? { ...group, name: variants[0].name, variants } : { ...group, variants };
+  });
 }
 
 export function siblingsOf(product: Product, catalog: Product[]) {
   const family = familyOf(product);
   const variants = catalog.filter((item) => familyOf(item).id === family.id);
-  return variants.length > 0 ? variants : [product];
+  return preferBordeaux(variants.length > 0 ? variants : [product]);
 }
 
 export function swatchFor(product: Product) {

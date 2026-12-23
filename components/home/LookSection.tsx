@@ -11,7 +11,7 @@ export function LookSection() {
             À porter ensemble
           </h2>
           <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-muted">
-            Un polo en maille claire, une jupe tartan. Deux pièces vendues séparément, dans la couleur et la taille que
+            Un polo bordeaux, une jupe tartan. Deux pièces vendues séparément, dans la couleur et la taille que
             vous choisissez.
           </p>
         </div>

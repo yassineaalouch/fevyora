@@ -10,7 +10,7 @@ export function CategorySection() {
         <h2 id="categories-title" className="mb-7 font-serif text-3xl text-ink lg:mb-10 lg:text-5xl">
           Les collections
         </h2>
-        <ul className="grid gap-3 sm:grid-cols-3 lg:gap-6">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {collections.map((collection) => (
             <li key={collection.slug}>
               <Link

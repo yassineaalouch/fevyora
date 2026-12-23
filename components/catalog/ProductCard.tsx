@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { Heart } from "lucide-react";
 import { ColorSwatches, useVariantSelection } from "@/components/catalog/ColorSwatches";
+import { DiscountBadge } from "@/components/catalog/DiscountBadge";
 import { FillImage } from "@/components/catalog/FillImage";
+import { PhotoNote } from "@/components/catalog/PhotoNote";
 import { openQuickAdd } from "@/lib/cart-ui";
 import type { ProductGroup } from "@/lib/families";
 import { formatPrice } from "@/lib/format";
@@ -35,6 +37,7 @@ export function ProductCard({ group, preferredSlug }: { group: ProductGroup; pre
           ) : null}
           <span className="sr-only">{group.name}</span>
         </Link>
+        <DiscountBadge price={product.price} compareAt={product.compareAt} />
         <button
           type="button"
           aria-pressed={wished}
@@ -47,17 +50,18 @@ export function ProductCard({ group, preferredSlug }: { group: ProductGroup; pre
           <Heart className="h-[18px] w-[18px]" fill={wished ? "currentColor" : "none"} strokeWidth={1.5} />
         </button>
       </div>
-      <div className="mt-3 flex flex-1 flex-col">
+      <PhotoNote className="mt-1.5" />
+      <div className="mt-2 flex flex-1 flex-col">
         <h3 className="text-sm leading-snug text-ink">
           <Link href={productHref(product.slug)} className="hover:text-burgundy">
             {group.name}
           </Link>
         </h3>
         <p className="mt-1 flex items-baseline gap-2 text-sm">
-          <span className="font-medium text-ink">{formatPrice(product.price)}</span>
           {product.compareAt && product.compareAt > product.price ? (
             <span className="text-xs text-muted line-through">{formatPrice(product.compareAt)}</span>
           ) : null}
+          <span className="font-medium text-ink">{formatPrice(product.price)}</span>
         </p>
         <ColorSwatches
           variants={group.variants}

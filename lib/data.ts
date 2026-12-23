@@ -18,7 +18,7 @@ export const images = {
   vision: pageImage("home page Une marque, une vision section image.webp"),
   boutiqueHero: pageImage("boutique page hero section image.webp"),
   boutiqueNewsletter: pageImage("boutique page Restez connect\u00e9c section image.webp"),
-  fabric: pageImage("fabric.jpg"),
+  fabric: pageImage("fabric.webp"),
   productSage: pageImage("boutique prodact image 1.webp"),
   productRuffle: pageImage("boutique prodact image 2.webp"),
   productCoat: pageImage("boutique prodact image3.webp"),
@@ -58,8 +58,7 @@ const allCollections: Collection[] = [
     slug: "abayas-robes",
     name: "Abayas & Robes",
     description: "Des silhouettes longues et fluides.",
-    image: images.abayas,
-    imageAlt: "Femme en hijab noir, blouse bordeaux à volants et longue jupe noire sous une arche",
+    ...photoOf("robe-capuche-bordeaux"),
   },
 ];
 
@@ -72,12 +71,14 @@ export const catalogColors = [
   { id: "ivoire", label: "Ivoire", hex: "#f4e7da" },
   { id: "bordeaux", label: "Bordeaux", hex: "#6e2434" },
   { id: "olive", label: "Olive", hex: "#6d7344" },
+  { id: "vert", label: "Vert", hex: "#1f4a38" },
   { id: "chocolat", label: "Chocolat", hex: "#6b4632" },
   { id: "sauge", label: "Sauge", hex: "#8ea396" },
   { id: "bleu", label: "Bleu", hex: "#2c3e5a" },
   { id: "rose", label: "Rose", hex: "#d7a7a8" },
   { id: "gris", label: "Gris", hex: "#8d8a86" },
   { id: "taupe", label: "Taupe", hex: "#a89880" },
+  { id: "beige", label: "Beige", hex: "#bf9d84" },
   { id: "jaune", label: "Jaune", hex: "#c6a15b" },
   { id: "lavande", label: "Lavande", hex: "#a3a8be" },
 ] as const;
